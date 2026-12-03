@@ -127,7 +127,7 @@ def write_session_hud() -> None:
     text = header + "\n".join(lines[body_start:]) + "\n"
     text = text.replace("public static void draw(ave mc)", "public static void draw(Minecraft mc)")
     text = text.replace("avn fr = getFontRenderer(mc);", "FontRenderer fr = mc.fontRendererObj;")
-    helper_start = text.find("    /**\\n     * Finds the FontRenderer")
+    helper_start = text.find("    private static avn getFontRenderer(ave mc) {")
     if helper_start != -1:
         helper_end = text.find("    private static native void nativePrepareDraw();", helper_start)
         if helper_end != -1:
