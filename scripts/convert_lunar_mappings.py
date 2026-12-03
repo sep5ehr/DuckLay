@@ -379,43 +379,43 @@ def apply_lunar_loader_order(text: str, rel_path: str) -> str:
 def apply_lunar_java_headers(text: str, rel_path: str) -> str:
     if rel_path.replace("\\", "/") == "globals.h":
         return text.replace(
-            '#include "../java_src/FrenchifyGui.h"',
-            '#include "../java_src/lunar_headers/FrenchifyGuiLunar.h"',
+            '#include "../java_src/DucklayGui.h"',
+            '#include "../java_src/lunar_headers/DucklayGuiLunar.h"',
         )
     if rel_path.replace("\\", "/") == "colored_hitboxes.cpp":
         text = text.replace(
-            '#include "../java_src/FrenchifyRenderGlobal.h"',
-            '#include "../java_src/lunar_headers/FrenchifyRenderGlobalLunar.h"',
+            '#include "../java_src/DucklayRenderGlobal.h"',
+            '#include "../java_src/lunar_headers/DucklayRenderGlobalLunar.h"',
         )
         text = text.replace(
-            '#include "../java_src/FrenchifyHitboxInstaller.h"',
-            '#include "../java_src/lunar_headers/FrenchifyHitboxInstallerLunar.h"',
+            '#include "../java_src/DucklayHitboxInstaller.h"',
+            '#include "../java_src/lunar_headers/DucklayHitboxInstallerLunar.h"',
         )
-        text = text.replace("FrenchifyRenderGlobal_class", "FrenchifyRenderGlobalLunar_class")
-        text = text.replace("FrenchifyHitboxInstaller_class", "FrenchifyHitboxInstallerLunar_class")
+        text = text.replace("DucklayRenderGlobal_class", "DucklayRenderGlobalLunar_class")
+        text = text.replace("DucklayHitboxInstaller_class", "DucklayHitboxInstallerLunar_class")
     if rel_path.replace("\\", "/") == "dllmain.cpp":
         text = text.replace(
-            '#include "../java_src/FrenchifyTabOverlayNative.h"',
-            '#include "../java_src/lunar_headers/FrenchifyTabOverlayNativeLunar.h"',
+            '#include "../java_src/DucklayTabOverlayNative.h"',
+            '#include "../java_src/lunar_headers/DucklayTabOverlayNativeLunar.h"',
         )
-        text = text.replace("FrenchifyGui_class", "FrenchifyGuiLunar_class")
-        text = text.replace("FrenchifyTabOverlayNative_class", "FrenchifyTabOverlayNativeLunar_class")
+        text = text.replace("DucklayGui_class", "DucklayGuiLunar_class")
+        text = text.replace("DucklayTabOverlayNative_class", "DucklayTabOverlayNativeLunar_class")
     if rel_path.replace("\\", "/") == "session_stats.cpp":
         text = text.replace(
-            '#include "../java_src/FrenchifyIngameGui.h"',
-            '#include "../java_src/lunar_headers/FrenchifyIngameGuiLunar.h"',
+            '#include "../java_src/DucklayIngameGui.h"',
+            '#include "../java_src/lunar_headers/DucklayIngameGuiLunar.h"',
         )
         text = text.replace(
-            '#include "../java_src/FrenchifySessionHud.h"',
-            '#include "../java_src/lunar_headers/FrenchifySessionHudLunar.h"',
+            '#include "../java_src/DucklaySessionHud.h"',
+            '#include "../java_src/lunar_headers/DucklaySessionHudLunar.h"',
         )
         text = text.replace(
-            '#include "../java_src/FrenchifySessionHudInstaller.h"',
-            '#include "../java_src/lunar_headers/FrenchifySessionHudInstallerLunar.h"',
+            '#include "../java_src/DucklaySessionHudInstaller.h"',
+            '#include "../java_src/lunar_headers/DucklaySessionHudInstallerLunar.h"',
         )
-        text = text.replace("FrenchifyIngameGui_class", "FrenchifyIngameGuiLunar_class")
-        text = text.replace("FrenchifySessionHud_class", "FrenchifySessionHudLunar_class")
-        text = text.replace("FrenchifySessionHudInstaller_class", "FrenchifySessionHudInstallerLunar_class")
+        text = text.replace("DucklayIngameGui_class", "DucklayIngameGuiLunar_class")
+        text = text.replace("DucklaySessionHud_class", "DucklaySessionHudLunar_class")
+        text = text.replace("DucklaySessionHudInstaller_class", "DucklaySessionHudInstallerLunar_class")
     return text
 
 
