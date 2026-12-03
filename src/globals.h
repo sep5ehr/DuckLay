@@ -17,10 +17,10 @@
 #include <chrono>
 #include <jni.h>
 
-#include "../java_src/FrenchifyGui.h"
+#include "../java_src/DucklayGui.h"
 
-#ifndef FRENCHIFY_DEBUG_LOG
-#define FRENCHIFY_DEBUG_LOG 0
+#ifndef DUCKLAY_DEBUG_LOG
+#define DUCKLAY_DEBUG_LOG 0
 #endif
 
 // ====== ANTICHEAT STATE ======
