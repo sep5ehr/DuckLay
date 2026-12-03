@@ -36,5 +36,5 @@ void PlayBlacklistPlingSound(JNIEnv* env, jobject mcObj, jclass mcClass);
 // Returns true when the toast has fully finished and can stop being rendered.
 bool RenderInjectToast(JNIEnv* env);
 // Show / restart a toast with custom headline + detail (same style as inject toast).
-void ShowFrenchifyToast(const std::string& headline, const std::string& detail);
-bool FrenchifyToastIsShowing();
+void ShowDucklayToast(const std::string& headline, const std::string& detail);
+bool DucklayToastIsShowing();
