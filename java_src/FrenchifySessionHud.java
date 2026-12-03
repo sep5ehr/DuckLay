@@ -1,3 +1,6 @@
+
+import java.lang.reflect.Field;
+
 /**
  * Session HUD drawn with vanilla Gui/FontRenderer (scoreboard layer, no native GL).
  */
@@ -18,7 +21,9 @@ public final class FrenchifySessionHud {
 
     public static void draw(ave mc) {
         if (!enabled || mc == null) return;
-        avn fr = mc.k;
+
+        avn fr = getFontRenderer(mc);
+
         if (fr == null || rows == null || rows.length == 0) return;
         if (baseWidth <= 0.0f || baseHeight <= 0.0f) return;
 
@@ -42,14 +47,18 @@ public final class FrenchifySessionHud {
         float pad = 2.0f;
         float lineH = 11.0f;
         float y = pad;
+
         for (int i = 0; i < rows.length; i++) {
             String row = rows[i];
+
             if (row == null || row.isEmpty()) {
                 y += lineH;
                 continue;
             }
+
             int w = fr.a(row);
             float x = baseWidth - w - pad;
+
             nativeDrawText(row, x, y, textShadow);
             y += lineH;
         }
@@ -57,6 +66,41 @@ public final class FrenchifySessionHud {
         bfl.F();
     }
 
+    /**
+     * Finds the FontRenderer without depending on an obfuscated field name.
+     */
+    private static avn getFontRenderer(ave mc) {
+        try {
+            for (Class<?> type = mc.getClass();
+                 type != null && type != Object.class;
+                 type = type.getSuperclass()) {
+
+                for (Field field : type.getDeclaredFields()) {
+                    if (!avn.class.isAssignableFrom(field.getType())) {
+                        continue;
+                    }
+
+                    field.setAccessible(true);
+
+                    Object value = field.get(mc);
+
+                    if (value != null) {
+                        return (avn) value;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return null;
+    }
+
     private static native void nativePrepareDraw();
-    private static native void nativeDrawText(String row, float x, float y, boolean shadow);
+
+    private static native void nativeDrawText(
+        String row,
+        float x,
+        float y,
+        boolean shadow
+    );
 }
