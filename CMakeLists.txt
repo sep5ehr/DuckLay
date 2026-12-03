@@ -86,7 +86,7 @@ set(CURL_USE_LIBSSH2 OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(curl)
 
-add_library(ChatReader SHARED
+add_library(Ducklay SHARED
 
     src/dllmain.cpp
 
@@ -120,33 +120,33 @@ add_library(ChatReader SHARED
 
 
 
-target_compile_definitions(ChatReader PRIVATE CURL_STATICLIB)
+target_compile_definitions(Ducklay PRIVATE CURL_STATICLIB)
 
-target_link_libraries(ChatReader PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
+target_link_libraries(Ducklay PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
 
-target_include_directories(ChatReader PRIVATE ${curl_SOURCE_DIR}/include)
+target_include_directories(Ducklay PRIVATE ${curl_SOURCE_DIR}/include)
 
-add_custom_command(TARGET ChatReader POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ChatReader>/config"
+add_custom_command(TARGET Ducklay POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:Ducklay>/config"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/config/known-nicks.json"
-        "$<TARGET_FILE_DIR:ChatReader>/config/known-nicks.json"
-    COMMENT "Copy Ducklay runtime assets beside ChatReader.dll"
+        "$<TARGET_FILE_DIR:Ducklay>/config/known-nicks.json"
+    COMMENT "Copy Ducklay runtime assets beside Ducklay.dll"
 )
-add_custom_command(TARGET ChatReader POST_BUILD
+add_custom_command(TARGET Ducklay POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/whitelist_servers.txt"
-        "$<TARGET_FILE_DIR:ChatReader>/whitelist_servers.txt"
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ChatReader>/assets"
+        "$<TARGET_FILE_DIR:Ducklay>/whitelist_servers.txt"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:Ducklay>/assets"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/assets/ducklay_icon.png"
-        "$<TARGET_FILE_DIR:ChatReader>/assets/ducklay_icon.png"
+        "$<TARGET_FILE_DIR:Ducklay>/assets/ducklay_icon.png"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/assets/ducklay_icon.ico"
-        "$<TARGET_FILE_DIR:ChatReader>/assets/ducklay_icon.ico"
+        "$<TARGET_FILE_DIR:Ducklay>/assets/ducklay_icon.ico"
 )
 
-add_executable(Injector src/injector.cpp)
+add_executable(Ducklay WIN32 src/injector.cpp assets/ducklay.rc)
 if(MSVC)
     set_target_properties(Injector PROPERTIES LINK_FLAGS "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 endif()
