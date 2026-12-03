@@ -5,7 +5,7 @@ Usage:
   python scripts/generate_class_deobf.py
   python scripts/generate_class_deobf.py --src lunar/src --out config/CLASS_DEOBF_LUNAR.json
 
-Output: structured JSON with classes, fields, methods used in Frenchify + deobfuscated names.
+Output: structured JSON with classes, fields, methods used in Ducklay + deobfuscated names.
 """
 
 from __future__ import annotations
@@ -119,7 +119,7 @@ KNOWN_VAR_OWNER: dict[str, str] = {
     "scoreboardClass": "auo",
     "objectiveClass": "auk",
     "scoreClass": "aum",
-    "customGuiClass": "FrenchifyGui4",
+    "customGuiClass": "DucklayGui4",
 }
 
 
@@ -376,7 +376,7 @@ def write_markdown(doc: dict, out_path: Path) -> None:
     meta = doc["meta"]
     s = meta["stats"]
     lines = [
-        "# CLASS_DEOBF — vanilla obf → MCP (Frenchify JNI)",
+        "# CLASS_DEOBF — vanilla obf → MCP (Ducklay JNI)",
         "",
         f"Généré: `{meta['generated_at']}` · source: `{meta['scanned_src']}` · MC {meta['minecraft']}",
         "",
