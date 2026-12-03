@@ -44,7 +44,7 @@ jobs:
         run: |
           $version = "2.9.4-nightly-20150209"
           $url = "https://libraries.minecraft.net/org/lwjgl/lwjgl/lwjgl/$version/lwjgl-$version.jar"
-          $jar = "$env:RUNNER_TEMP\\minecraft\\lwjgl-$version.jar"
+          $jar = Join-Path $env:RUNNER_TEMP "minecraft\lwjgl-$version.jar"
           Invoke-WebRequest $url -OutFile $jar
           if (-not (Test-Path $jar) -or (Get-Item $jar).Length -lt 100000) {
             throw "LWJGL 2 JAR download is missing or unexpectedly small"
