@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 
-project(FrenchifyLunar)
+project(DucklayLunar)
 
 find_package(JNI REQUIRED)
 include_directories(${JNI_INCLUDE_DIRS})
@@ -45,7 +45,7 @@ set(CURL_USE_LIBSSH2 OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(curl)
 
-add_library(ChatReaderLunar SHARED
+add_library(DucklayLunar SHARED
     src/dllmain.cpp
     src/utils.cpp
     src/jni_helpers.cpp
@@ -64,29 +64,29 @@ add_library(ChatReaderLunar SHARED
     src/lunar_runtime.cpp
 )
 
-target_compile_definitions(ChatReaderLunar PRIVATE CURL_STATICLIB FRENCHIFY_LUNAR)
-target_link_libraries(ChatReaderLunar PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
-target_include_directories(ChatReaderLunar PRIVATE ${curl_SOURCE_DIR}/include)
+target_compile_definitions(DucklayLunar PRIVATE CURL_STATICLIB DUCKLAY_LUNAR)
+target_link_libraries(DucklayLunar PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
+target_include_directories(DucklayLunar PRIVATE ${curl_SOURCE_DIR}/include)
 
-add_custom_command(TARGET ChatReaderLunar POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ChatReaderLunar>/config"
+add_custom_command(TARGET DucklayLunar POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunar>/config"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/config/known-nicks.json"
-        "$<TARGET_FILE_DIR:ChatReaderLunar>/config/known-nicks.json"
-    COMMENT "Copy Ducklay runtime assets beside ChatReaderLunar.dll"
+        "$<TARGET_FILE_DIR:DucklayLunar>/config/known-nicks.json"
+    COMMENT "Copy Ducklay runtime assets beside DucklayLunar.dll"
 )
-add_custom_command(TARGET ChatReaderLunar POST_BUILD
+add_custom_command(TARGET DucklayLunar POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../whitelist_servers.txt"
-        "$<TARGET_FILE_DIR:ChatReaderLunar>/whitelist_servers.txt"
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ChatReaderLunar>/assets"
+        "$<TARGET_FILE_DIR:DucklayLunar>/whitelist_servers.txt"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunar>/assets"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../assets/ducklay_icon.png"
-        "$<TARGET_FILE_DIR:ChatReaderLunar>/assets/ducklay_icon.png"
+        "$<TARGET_FILE_DIR:DucklayLunar>/assets/ducklay_icon.png"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../assets/ducklay_icon.ico"
-        "$<TARGET_FILE_DIR:ChatReaderLunar>/assets/ducklay_icon.ico"
+        "$<TARGET_FILE_DIR:DucklayLunar>/assets/ducklay_icon.ico"
 )
 
-add_executable(InjectorLunar src/injector.cpp)
-target_compile_definitions(InjectorLunar PRIVATE FRENCHIFY_LUNAR_INJECTOR)
+add_executable(DucklayLunar WIN32 src/injector.cpp ../assets/ducklay.rc)
+target_compile_definitions(InjectorLunar PRIVATE DUCKLAY_LUNAR_INJECTOR)
