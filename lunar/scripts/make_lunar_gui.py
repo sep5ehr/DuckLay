@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Generate FrenchifyGui4Lunar.java from FrenchifyGui4.java (MCP names for Lunar)."""
+"""Generate DucklayGui4Lunar.java from DucklayGui4.java (MCP names for Lunar)."""
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "java_src" / "FrenchifyGui4.java"
-OUT = ROOT / "java_src" / "FrenchifyGui4Lunar.java"
+SRC = ROOT / "java_src" / "DucklayGui4.java"
+OUT = ROOT / "java_src" / "DucklayGui4Lunar.java"
 
 REPLACEMENTS = [
-    ("public class FrenchifyGui4 extends axu {",
+    ("public class DucklayGui4 extends axu {",
      "import net.minecraft.client.Minecraft;\n"
      "import net.minecraft.client.gui.FontRenderer;\n"
      "import net.minecraft.client.gui.Gui;\n"
      "import net.minecraft.client.gui.GuiScreen;\n"
-     "public class FrenchifyGui4 extends GuiScreen {"),
+     "public class DucklayGui4 extends GuiScreen {"),
     ("private static avn cachedFontRenderer = null;", "private static FontRenderer cachedFontRenderer = null;"),
     ("    private avn resolveFontRenderer() {\n"
      "        if (cachedFontRenderer != null) return cachedFontRenderer;\n"
