@@ -32,12 +32,12 @@ static HWND FindGameWindow() {
 }
 
 static void ShowInjectorError(const char* message) {
-    MessageBoxA(nullptr, message, "Frenchify Inject", MB_ICONERROR | MB_TOPMOST);
+    MessageBoxA(nullptr, message, "Ducklay Inject", MB_ICONERROR | MB_TOPMOST);
 }
 
 int main()
 {
-#ifdef FRENCHIFY_LUNAR_INJECTOR
+#ifdef DUCKLAY_LUNAR_INJECTOR
     const char* dllName = "ChatReaderLunar.dll";
 #else
     const char* dllName = "ChatReader.dll";
