@@ -1,4 +1,4 @@
-# Frenchify Inject — Classes & obfuscation (Minecraft 1.8.9)
+# Ducklay Inject — Classes & obfuscation (Minecraft 1.8.9)
 
 Référence des classes Java utilisées par l'inject C++/JNI (`src/`) avec leurs noms **obfusqués vanilla** et leurs noms **MCP** (lisibles).
 
@@ -16,18 +16,18 @@ Référence des classes Java utilisées par l'inject C++/JNI (`src/`) avec leurs
 
 ---
 
-## Classes injectées Frenchify (non obfusquées)
+## Classes injectées Ducklay (non obfusquées)
 
 Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans le classloader du jeu.
 
 | Classe | Étend / implémente | Rôle | Fichiers |
 |--------|-------------------|------|----------|
-| `FrenchifyGui4` | `axu` (`GuiScreen`) | GUI `/config` | `dllmain.cpp`, `java_src/FrenchifyGui4.java`, `FrenchifyGui.h` |
-| `FrenchifyTabOverlayNative` | `awh` (`GuiPlayerTabOverlay`) | Tab overlay custom (hook render) | `dllmain.cpp`, `java_src/FrenchifyTabOverlayNative.java` |
-| `FrenchifyTabOverlay` | `awh` | Variante tab (bytecode legacy) | `java_src/FrenchifyTabOverlay.java` |
-| `FrenchifyRenderGlobal` | `bfr` (`RenderGlobal`) | Hook `renderEntities` → hitboxes | `colored_hitboxes.cpp`, `java_src/FrenchifyRenderGlobal.java` |
-| `FrenchifyHitboxInstaller` | `Runnable` | Install du hook sur le client thread | `colored_hitboxes.cpp`, `java_src/FrenchifyHitboxInstaller.java` |
-| `FrenchifyClientPump` | `Runnable` | Pump JNI côté client thread (Lunar) | `java_src/FrenchifyClientPumpLunar.java` |
+| `DucklayGui4` | `axu` (`GuiScreen`) | GUI `/config` | `dllmain.cpp`, `java_src/DucklayGui4.java`, `DucklayGui.h` |
+| `DucklayTabOverlayNative` | `awh` (`GuiPlayerTabOverlay`) | Tab overlay custom (hook render) | `dllmain.cpp`, `java_src/DucklayTabOverlayNative.java` |
+| `DucklayTabOverlay` | `awh` | Variante tab (bytecode legacy) | `java_src/DucklayTabOverlay.java` |
+| `DucklayRenderGlobal` | `bfr` (`RenderGlobal`) | Hook `renderEntities` → hitboxes | `colored_hitboxes.cpp`, `java_src/DucklayRenderGlobal.java` |
+| `DucklayHitboxInstaller` | `Runnable` | Install du hook sur le client thread | `colored_hitboxes.cpp`, `java_src/DucklayHitboxInstaller.java` |
+| `DucklayClientPump` | `Runnable` | Pump JNI côté client thread (Lunar) | `java_src/DucklayClientPumpLunar.java` |
 
 ---
 
@@ -40,7 +40,7 @@ Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans
 | `avp` | `net/minecraft/client/gui/Gui` | `tab_overlay.cpp` |
 | `avr` | `net/minecraft/client/gui/ScaledResolution` | `tab_overlay.cpp` |
 | `avn` | `net/minecraft/client/gui/FontRenderer` | `tab_overlay.cpp` |
-| `awh` | `net/minecraft/client/gui/GuiPlayerTabOverlay` | `tab_overlay.cpp`, `dllmain.cpp`, `FrenchifyTabOverlayNative.java` |
+| `awh` | `net/minecraft/client/gui/GuiPlayerTabOverlay` | `tab_overlay.cpp`, `dllmain.cpp`, `DucklayTabOverlayNative.java` |
 | `awv` | `net/minecraft/client/gui/GuiChat` | `dllmain.cpp` |
 | `axu` | `net/minecraft/client/gui/GuiScreen` | `dllmain.cpp` (champ `currentScreen`) |
 | `avw` | `net/minecraft/client/gui/GuiTextField` | `dllmain.cpp` (champ `inputField` de `GuiChat`) |
@@ -49,7 +49,7 @@ Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans
 | `ayl` | `net/minecraft/client/gui/inventory/GuiContainer` | `dllmain.cpp` (fast buy) |
 | `ayr` | `net/minecraft/client/gui/inventory/GuiChest` | `dllmain.cpp` (fast buy) |
 | `avl` | `net/minecraft/util/Timer` | `colored_hitboxes.cpp` |
-| `bfr` | `net/minecraft/client/renderer/RenderGlobal` | `colored_hitboxes.cpp`, `FrenchifyRenderGlobal.java` |
+| `bfr` | `net/minecraft/client/renderer/RenderGlobal` | `colored_hitboxes.cpp`, `DucklayRenderGlobal.java` |
 | `biu` | `net/minecraft/client/renderer/entity/RenderManager` | `colored_hitboxes.cpp` |
 | `bmj` | `net/minecraft/client/renderer/texture/TextureManager` | `tab_overlay.cpp` |
 | `bnp` | `net/minecraft/client/resources/SkinManager` | `denick.cpp` |
@@ -64,7 +64,7 @@ Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans
 | `bpf` | `net/minecraft/client/audio/PositionedSoundRecord` | `jni_helpers.cpp` |
 | `bpj` | `net/minecraft/client/audio/ISound` | `jni_helpers.cpp` (`playSound`) |
 | `bpz` | `net/minecraft/client/audio/SoundHandler` | `jni_helpers.cpp` |
-| `bia` | `net/minecraft/client/renderer/culling/ICamera` | `FrenchifyRenderGlobal.java` (param `renderEntities`) |
+| `bia` | `net/minecraft/client/renderer/culling/ICamera` | `DucklayRenderGlobal.java` (param `renderEntities`) |
 
 ---
 
@@ -133,7 +133,7 @@ Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans
 | `java/lang/Object` | `colored_hitboxes.cpp`, `dllmain.cpp` |
 | `java/lang/Class` | `colored_hitboxes.cpp`, `dllmain.cpp` |
 | `java/lang/ClassLoader` | `colored_hitboxes.cpp`, `dllmain.cpp` |
-| `java/lang/Runnable` | `FrenchifyHitboxInstaller.java`, `colored_hitboxes.cpp` |
+| `java/lang/Runnable` | `DucklayHitboxInstaller.java`, `colored_hitboxes.cpp` |
 | `java/util/Collection` | `tab_overlay.cpp` |
 | `java/util/Iterator` | `tab_overlay.cpp` |
 | `java/util/List` | `colored_hitboxes.cpp`, `anticheat.cpp`, `utils.cpp`, `dllmain.cpp` |
@@ -146,8 +146,8 @@ Ces classes sont compilées puis injectées via `DefineClass` / `loadClass` dans
 
 | Classe | Fichiers |
 |--------|----------|
-| `org/lwjgl/input/Mouse` | `FrenchifyGui4.java`, `FrenchifyGui4Lunar.java` |
-| `org/lwjgl/input/Keyboard` | `FrenchifyGui4.java`, `FrenchifyGui4Lunar.java` |
+| `org/lwjgl/input/Mouse` | `DucklayGui4.java`, `DucklayGui4Lunar.java` |
+| `org/lwjgl/input/Keyboard` | `DucklayGui4.java`, `DucklayGui4Lunar.java` |
 
 ---
 
