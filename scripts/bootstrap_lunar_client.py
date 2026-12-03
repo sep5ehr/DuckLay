@@ -29,8 +29,8 @@ LUNAR_PLATFORM_FILES = (
 )
 
 COPY_JAVA_HEADERS = (
-    "FrenchifyGuiNewChat.h",
-    "FrenchifyPacketLog.h",
+    "DucklayGuiNewChat.h",
+    "DucklayPacketLog.h",
 )
 
 COPY_DIRS = (
@@ -51,7 +51,7 @@ COPY_FILES = (
 
 CMAKE_TEMPLATE = """cmake_minimum_required(VERSION 3.14)
 
-project(FrenchifyLunar)
+project(DucklayLunar)
 
 find_package(JNI REQUIRED)
 include_directories(${JNI_INCLUDE_DIRS})
@@ -116,7 +116,7 @@ add_library(ChatReaderLunar SHARED
     src/lunar_runtime.cpp
 )
 
-target_compile_definitions(ChatReaderLunar PRIVATE CURL_STATICLIB FRENCHIFY_LUNAR)
+target_compile_definitions(ChatReaderLunar PRIVATE CURL_STATICLIB DUCKLAY_LUNAR)
 target_link_libraries(ChatReaderLunar PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
 target_include_directories(ChatReaderLunar PRIVATE ${curl_SOURCE_DIR}/include)
 
@@ -129,10 +129,10 @@ add_custom_command(TARGET ChatReaderLunar POST_BUILD
 )
 
 add_executable(InjectorLunar src/injector.cpp)
-target_compile_definitions(InjectorLunar PRIVATE FRENCHIFY_LUNAR_INJECTOR)
+target_compile_definitions(InjectorLunar PRIVATE DUCKLAY_LUNAR_INJECTOR)
 """
 
-README_TEMPLATE = """Frenchify Inject — lunar/ (Lunar Client 1.8.9)
+README_TEMPLATE = """Ducklay Inject — lunar/ (Lunar Client 1.8.9)
 =============================================
 
 Fork genere depuis src/ vanilla + ClassFinder MCP pour Lunar Client.
@@ -196,11 +196,11 @@ def patch_lunar_boot_log(path: Path) -> bool:
                 1,
             )
 
-    text = text.replace("void FrenchifyBootLog(const char*) {}\n", "")
-    text = text.replace("void FrenchifyBootLog(const char* msg) {}\n", "")
+    text = text.replace("void DucklayBootLog(const char*) {}\n", "")
+    text = text.replace("void DucklayBootLog(const char* msg) {}\n", "")
 
     boot_impl = (
-        "\nvoid FrenchifyBootLog(const char* msg) {\n"
+        "\nvoid DucklayBootLog(const char* msg) {\n"
         "    if (msg) ClassFinderLogLine(msg);\n"
         "}\n"
     )
@@ -240,8 +240,8 @@ def patch_lunar_dllmain(path: Path) -> bool:
                 1,
             )
 
-    if 'void FrenchifyBootLog(const char*)' not in text:
-        boot_stub = '\nvoid FrenchifyBootLog(const char*) {}\n'
+    if 'void DucklayBootLog(const char*)' not in text:
+        boot_stub = '\nvoid DucklayBootLog(const char*) {}\n'
         marker = 'static void BootLogInit(HMODULE mod) {'
         if marker in text:
             text = text.replace(marker, boot_stub + marker, 1)
@@ -278,8 +278,8 @@ def patch_lunar_globals(path: Path) -> bool:
 
     if 'namespace taboverlay' not in text:
         text = text.replace(
-            '#include "../java_src/lunar_headers/FrenchifyGuiLunar.h"\n',
-            '#include "../java_src/lunar_headers/FrenchifyGuiLunar.h"\n\n'
+            '#include "../java_src/lunar_headers/DucklayGuiLunar.h"\n',
+            '#include "../java_src/lunar_headers/DucklayGuiLunar.h"\n\n'
             'namespace taboverlay {\nclass OverlayController;\n}\n',
             1,
         )
@@ -293,7 +293,7 @@ extern bool         g_tabOverlayGuiEnabled;
 extern bool         g_tabOverlayStateAllowed;
 extern std::atomic<bool> g_injectReady;
 
-void FrenchifyBootLog(const char* msg);
+void DucklayBootLog(const char* msg);
 """
     if 'extern taboverlay::OverlayController g_tabOverlay' not in text:
         marker = 'void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass);'
