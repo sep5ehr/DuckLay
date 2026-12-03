@@ -1,10 +1,10 @@
 /**
  * Hooks GuiIngame.renderGameOverlay — session HUD on scoreboard layer via Java draw.
  */
-public class FrenchifyIngameGui extends avo {
+public class DucklayIngameGui extends avo {
     private final ave mcInstance;
 
-    public FrenchifyIngameGui(ave mc) {
+    public DucklayIngameGui(ave mc) {
         super(mc);
         this.mcInstance = mc;
     }
@@ -13,7 +13,7 @@ public class FrenchifyIngameGui extends avo {
     public void a(float partialTicks) {
         super.a(partialTicks);
         nativeSessionStatsTick();
-        FrenchifySessionHud.draw(mcInstance);
+        DucklaySessionHud.draw(mcInstance);
     }
 
     private static native void nativeSessionStatsTick();

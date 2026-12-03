@@ -1,7 +1,7 @@
-public class FrenchifyGuiNewChat extends avt {
+public class DucklayGuiNewChat extends avt {
     public final avt delegate;
 
-    public FrenchifyGuiNewChat(ave mc, avt delegate) {
+    public DucklayGuiNewChat(ave mc, avt delegate) {
         super(mc);
         this.delegate = delegate;
     }

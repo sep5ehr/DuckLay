@@ -1,7 +1,7 @@
 /**
- * Runs Frenchify JNI logic on the Minecraft client thread (Lunar/MCP).
+ * Runs Ducklay JNI logic on the Minecraft client thread (Lunar/MCP).
  */
-public class FrenchifyClientPump implements Runnable {
+public class DucklayClientPump implements Runnable {
     @Override
     public void run() {
         nativeClientPump();

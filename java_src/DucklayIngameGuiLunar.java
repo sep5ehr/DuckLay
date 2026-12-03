@@ -1,10 +1,10 @@
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiIngame;
 
-public class FrenchifyIngameGui extends GuiIngame {
+public class DucklayIngameGui extends GuiIngame {
     private final Minecraft mcInstance;
 
-    public FrenchifyIngameGui(Minecraft mc) {
+    public DucklayIngameGui(Minecraft mc) {
         super(mc);
         this.mcInstance = mc;
     }
@@ -13,7 +13,7 @@ public class FrenchifyIngameGui extends GuiIngame {
     public void renderGameOverlay(float partialTicks) {
         super.renderGameOverlay(partialTicks);
         nativeSessionStatsTick();
-        FrenchifySessionHud.draw(mcInstance);
+        DucklaySessionHud.draw(mcInstance);
     }
 
     private static native void nativeSessionStatsTick();

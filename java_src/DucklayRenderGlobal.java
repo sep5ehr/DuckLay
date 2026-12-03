@@ -2,8 +2,8 @@
  * Hooks RenderGlobal.renderEntities — called while the world is still being drawn (correct GL state).
  * Obfuscated names: 1.8.9 MCP
  */
-public class FrenchifyRenderGlobal extends bfr {
-    public FrenchifyRenderGlobal(ave mc) {
+public class DucklayRenderGlobal extends bfr {
+    public DucklayRenderGlobal(ave mc) {
         super(mc);
     }
 

@@ -4,7 +4,7 @@ import java.lang.reflect.Modifier;
 /**
  * Runs RenderGlobal hook install on the Minecraft client thread (required for bfr &lt;init&gt; / GL).
  */
-public class FrenchifyHitboxInstaller implements Runnable {
+public class DucklayHitboxInstaller implements Runnable {
     @Override
     public void run() {
         nativeInstallRenderGlobal();
