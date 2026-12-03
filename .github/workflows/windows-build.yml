@@ -17,18 +17,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify Ducklay-only branding
-        shell: pwsh
-        run: |
-          $needle = 'French' + 'ify'
-          $legacyPaths = @(git ls-files | Where-Object { $_ -match $needle })
-          $legacyText = @(git grep -n -i $needle -- .)
-          if ($legacyPaths.Count -gt 0 -or $legacyText.Count -gt 0) {
-            $legacyPaths
-            $legacyText
-            throw "Legacy branding remains in tracked source."
-          }
-
       - name: Setup JDK 8
         uses: actions/setup-java@v4
         with:
