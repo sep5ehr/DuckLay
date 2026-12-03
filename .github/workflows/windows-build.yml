@@ -74,8 +74,8 @@ jobs:
           New-Item -ItemType Directory -Force dist/Vanilla, dist/Lunar | Out-Null
 
           $vanillaFiles = @(
-            "build/Release/ChatReader.dll",
-            "build/Release/Injector.exe",
+            "build/Release/Ducklay.dll",
+            "build/Release/Ducklay.exe",
             "build/Release/whitelist_servers.txt"
           )
           foreach ($file in $vanillaFiles) {
@@ -87,8 +87,8 @@ jobs:
           }
 
           $lunarFiles = @(
-            "lunar/build/Release/ChatReaderLunar.dll",
-            "lunar/build/Release/InjectorLunar.exe",
+            "lunar/build/Release/DucklayLunar.dll",
+            "lunar/build/Release/DucklayLunar.exe",
             "lunar/build/Release/whitelist_servers.txt"
           )
           foreach ($file in $lunarFiles) {
