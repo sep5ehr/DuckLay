@@ -4,7 +4,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-public class FrenchifyGui4 extends axu {
+public class DucklayGui4 extends axu {
     public static boolean autoWho = false;
     public static boolean partyDetector = false;
     public static boolean partyQueueDetector = false;
