@@ -1,7 +1,7 @@
-public class FrenchifyTabOverlay extends awh {
+public class DucklayTabOverlay extends awh {
     public static boolean enabled = true;
 
-    public FrenchifyTabOverlay(ave mc, avo guiIngame) {
+    public DucklayTabOverlay(ave mc, avo guiIngame) {
         super(mc, guiIngame);
     }
 

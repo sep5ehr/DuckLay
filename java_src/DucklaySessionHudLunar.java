@@ -3,7 +3,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
 
-public final class FrenchifySessionHud {
+public final class DucklaySessionHud {
     public static boolean enabled;
     public static int bgOpacity = 100;
     public static boolean textShadow;
@@ -16,7 +16,7 @@ public final class FrenchifySessionHud {
     public static float baseHeight;
     public static String[] rows = new String[0];
 
-    private FrenchifySessionHud() {}
+    private DucklaySessionHud() {}
 
     public static void draw(Minecraft mc) {
         if (!enabled || mc == null) return;

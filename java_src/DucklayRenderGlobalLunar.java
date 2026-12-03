@@ -7,8 +7,8 @@ import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.client.renderer.culling.ICamera;
 import net.minecraft.entity.Entity;
 
-public class FrenchifyRenderGlobal extends RenderGlobal {
-    public FrenchifyRenderGlobal(Minecraft mc) {
+public class DucklayRenderGlobal extends RenderGlobal {
+    public DucklayRenderGlobal(Minecraft mc) {
         super(mc);
     }
 

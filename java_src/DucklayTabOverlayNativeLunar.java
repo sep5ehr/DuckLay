@@ -4,10 +4,10 @@ import net.minecraft.client.gui.GuiPlayerTabOverlay;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreObjective;
 
-public class FrenchifyTabOverlayNative extends GuiPlayerTabOverlay {
+public class DucklayTabOverlayNative extends GuiPlayerTabOverlay {
     public static boolean enabled = true;
 
-    public FrenchifyTabOverlayNative(Minecraft mc, GuiIngame guiIngame) {
+    public DucklayTabOverlayNative(Minecraft mc, GuiIngame guiIngame) {
         super(mc, guiIngame);
     }
 
