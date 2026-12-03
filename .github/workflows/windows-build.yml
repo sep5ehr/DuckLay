@@ -1,7 +1,9 @@
-
 name: Ducklay Windows Build
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -27,17 +29,21 @@ jobs:
         run: |
           $manifest = Invoke-RestMethod 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
           $version = $manifest.versions | Where-Object { $_.id -eq '1.8.9' } | Select-Object -First 1
+          if (-not $version) { throw "Minecraft 1.8.9 was not found in Mojang version manifest" }
           $metadata = Invoke-RestMethod $version.url
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\minecraft" | Out-Null
           $jar = "$env:RUNNER_TEMP\minecraft\1.8.9.jar"
           Invoke-WebRequest $metadata.downloads.client.url -OutFile $jar
+          if (-not (Test-Path $jar) -or (Get-Item $jar).Length -lt 1000000) {
+            throw "Minecraft 1.8.9 JAR download is missing or unexpectedly small"
+          }
           "MINECRAFT_JAR=$jar" | Out-File $env:GITHUB_ENV -Append
 
       - name: Build Vanilla
         shell: pwsh
         run: |
           cmake -S . -B build -A x64
-          if ($LASTEXITCODE -ne 0) { throw "CMake Vanilla failed" }
+          if ($LASTEXITCODE -ne 0) { throw "CMake Vanilla configure failed" }
           ./scripts/rebuild_all.ps1 -MinecraftJar "$env:MINECRAFT_JAR"
           if ($LASTEXITCODE -ne 0) { throw "Vanilla build failed" }
 
@@ -45,34 +51,55 @@ jobs:
         shell: pwsh
         run: |
           cmake -S lunar -B lunar/build -A x64
-          if ($LASTEXITCODE -ne 0) { throw "CMake Lunar failed" }
+          if ($LASTEXITCODE -ne 0) { throw "CMake Lunar configure failed" }
           cmake --build lunar/build --config Release
           if ($LASTEXITCODE -ne 0) { throw "Lunar build failed" }
 
       - name: Package
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force dist/Vanilla, dist/Lunar | Out-Null
 
-          Copy-Item build/Release/ChatReader.dll, build/Release/Injector.exe, build/Release/whitelist_servers.txt -Destination dist/Vanilla
-          Copy-Item build/Release/assets -Destination dist/Vanilla -Recurse -ErrorAction SilentlyContinue
-          Copy-Item build/Release/config -Destination dist/Vanilla -Recurse -ErrorAction SilentlyContinue
+          $vanillaFiles = @(
+            "build/Release/ChatReader.dll",
+            "build/Release/Injector.exe",
+            "build/Release/whitelist_servers.txt"
+          )
+          foreach ($file in $vanillaFiles) {
+            if (-not (Test-Path $file)) { throw "Missing Vanilla build output: $file" }
+            Copy-Item $file -Destination dist/Vanilla
+          }
+          foreach ($dir in @("build/Release/assets", "build/Release/config")) {
+            if (Test-Path $dir) { Copy-Item $dir -Destination dist/Vanilla -Recurse -Force }
+          }
 
-          Copy-Item lunar/build/Release/ChatReaderLunar.dll, lunar/build/Release/InjectorLunar.exe, lunar/build/Release/whitelist_servers.txt -Destination dist/Lunar
-          Copy-Item lunar/build/Release/assets -Destination dist/Lunar -Recurse -ErrorAction SilentlyContinue
-          Copy-Item lunar/build/Release/config -Destination dist/Lunar -Recurse -ErrorAction SilentlyContinue
+          $lunarFiles = @(
+            "lunar/build/Release/ChatReaderLunar.dll",
+            "lunar/build/Release/InjectorLunar.exe",
+            "lunar/build/Release/whitelist_servers.txt"
+          )
+          foreach ($file in $lunarFiles) {
+            if (-not (Test-Path $file)) { throw "Missing Lunar build output: $file" }
+            Copy-Item $file -Destination dist/Lunar
+          }
+          foreach ($dir in @("lunar/build/Release/assets", "lunar/build/Release/config")) {
+            if (Test-Path $dir) { Copy-Item $dir -Destination dist/Lunar -Recurse -Force }
+          }
 
-          Compress-Archive dist/Vanilla/* Ducklay-Vanilla.zip -Force
-          Compress-Archive dist/Lunar/* Ducklay-Lunar.zip -Force
+          Compress-Archive -Path dist/Vanilla/* -DestinationPath Ducklay-Vanilla.zip -Force
+          Compress-Archive -Path dist/Lunar/* -DestinationPath Ducklay-Lunar.zip -Force
 
       - name: Upload Vanilla
         uses: actions/upload-artifact@v4
         with:
           name: Ducklay-Vanilla
           path: Ducklay-Vanilla.zip
+          if-no-files-found: error
 
       - name: Upload Lunar
         uses: actions/upload-artifact@v4
         with:
           name: Ducklay-Lunar
           path: Ducklay-Lunar.zip
+          if-no-files-found: error
