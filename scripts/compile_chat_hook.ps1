@@ -1,21 +1,21 @@
-# Compile FrenchifyGuiNewChat against stubs, then regenerate FrenchifyGuiNewChat.h
+# Compile DucklayGuiNewChat against stubs, then regenerate DucklayGuiNewChat.h
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 $out = Join-Path $root "build\chat_hook_compile"
 $stubs = Join-Path $root "java_src\stubs"
-$header = Join-Path $root "java_src\FrenchifyGuiNewChat.h"
-$src = Join-Path $root "java_src\FrenchifyGuiNewChat.java"
+$header = Join-Path $root "java_src\DucklayGuiNewChat.h"
+$src = Join-Path $root "java_src\DucklayGuiNewChat.java"
 
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $out $src
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-$classPath = Join-Path $out "FrenchifyGuiNewChat.class"
+$classPath = Join-Path $out "DucklayGuiNewChat.class"
 $bytes = [System.IO.File]::ReadAllBytes($classPath)
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine("#pragma once")
-[void]$sb.AppendLine("// Auto-generated from FrenchifyGuiNewChat.class")
-[void]$sb.AppendLine("static const unsigned char FrenchifyGuiNewChat_class[] = {")
+[void]$sb.AppendLine("// Auto-generated from DucklayGuiNewChat.class")
+[void]$sb.AppendLine("static const unsigned char DucklayGuiNewChat_class[] = {")
 for ($i = 0; $i -lt $bytes.Length; $i += 16) {
     $chunk = @()
     $end = [Math]::Min($i + 15, $bytes.Length - 1)
@@ -23,6 +23,6 @@ for ($i = 0; $i -lt $bytes.Length; $i += 16) {
     [void]$sb.AppendLine("    " + ($chunk -join ", ") + ",")
 }
 [void]$sb.AppendLine("};")
-[void]$sb.AppendLine(("static const unsigned int FrenchifyGuiNewChat_class_len = {0};" -f $bytes.Length))
+[void]$sb.AppendLine(("static const unsigned int DucklayGuiNewChat_class_len = {0};" -f $bytes.Length))
 [System.IO.File]::WriteAllText($header, $sb.ToString())
 Write-Host "OK: $($bytes.Length) bytes -> $header"
