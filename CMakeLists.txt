@@ -87,6 +87,7 @@ set(CURL_USE_LIBSSH2 OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(curl)
 
 add_library(DucklayCore SHARED
+    assets/ducklay.rc
 
     src/dllmain.cpp
 
