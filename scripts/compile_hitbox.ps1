@@ -6,11 +6,11 @@ $out = Join-Path $root "build\hitbox_compile"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 $sources = @(
-    (Join-Path $root "java_src\FrenchifyRenderGlobal.java"),
-    (Join-Path $root "java_src\FrenchifyHitboxInstaller.java"),
-    (Join-Path $root "java_src\FrenchifyIngameGui.java"),
-    (Join-Path $root "java_src\FrenchifySessionHud.java"),
-    (Join-Path $root "java_src\FrenchifySessionHudInstaller.java")
+    (Join-Path $root "java_src\DucklayRenderGlobal.java"),
+    (Join-Path $root "java_src\DucklayHitboxInstaller.java"),
+    (Join-Path $root "java_src\DucklayIngameGui.java"),
+    (Join-Path $root "java_src\DucklaySessionHud.java"),
+    (Join-Path $root "java_src\DucklaySessionHudInstaller.java")
 )
 javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $out $sources
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -34,8 +34,8 @@ function Write-ClassHeader($className, $headerPath, $arrayName) {
     Write-Host "OK: $className -> $($bytes.Length) bytes"
 }
 
-Write-ClassHeader "FrenchifyRenderGlobal" (Join-Path $root "java_src\FrenchifyRenderGlobal.h") "FrenchifyRenderGlobal_class"
-Write-ClassHeader "FrenchifyHitboxInstaller" (Join-Path $root "java_src\FrenchifyHitboxInstaller.h") "FrenchifyHitboxInstaller_class"
-Write-ClassHeader "FrenchifyIngameGui" (Join-Path $root "java_src\FrenchifyIngameGui.h") "FrenchifyIngameGui_class"
-Write-ClassHeader "FrenchifySessionHud" (Join-Path $root "java_src\FrenchifySessionHud.h") "FrenchifySessionHud_class"
-Write-ClassHeader "FrenchifySessionHudInstaller" (Join-Path $root "java_src\FrenchifySessionHudInstaller.h") "FrenchifySessionHudInstaller_class"
+Write-ClassHeader "DucklayRenderGlobal" (Join-Path $root "java_src\DucklayRenderGlobal.h") "DucklayRenderGlobal_class"
+Write-ClassHeader "DucklayHitboxInstaller" (Join-Path $root "java_src\DucklayHitboxInstaller.h") "DucklayHitboxInstaller_class"
+Write-ClassHeader "DucklayIngameGui" (Join-Path $root "java_src\DucklayIngameGui.h") "DucklayIngameGui_class"
+Write-ClassHeader "DucklaySessionHud" (Join-Path $root "java_src\DucklaySessionHud.h") "DucklaySessionHud_class"
+Write-ClassHeader "DucklaySessionHudInstaller" (Join-Path $root "java_src\DucklaySessionHudInstaller.h") "DucklaySessionHudInstaller_class"
