@@ -59,6 +59,12 @@ jobs:
           ./scripts/rebuild_all.ps1 -MinecraftJar "$env:MINECRAFT_JAR"
           if ($LASTEXITCODE -ne 0) { throw "Vanilla build failed" }
 
+      - name: Generate Lunar Java headers
+        shell: pwsh
+        run: |
+          ./lunar/scripts/compile_lunar_headers.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Lunar Java header generation failed" }
+
       - name: Build Lunar
         shell: pwsh
         run: |
