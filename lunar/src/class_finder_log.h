@@ -1,10 +1,10 @@
 #pragma once
 
-#ifndef FRENCHIFY_DEBUG_LOG
-#define FRENCHIFY_DEBUG_LOG 0
+#ifndef DUCKLAY_DEBUG_LOG
+#define DUCKLAY_DEBUG_LOG 0
 #endif
 
-#ifdef FRENCHIFY_LUNAR
+#ifdef DUCKLAY_LUNAR
 
 void ClassFinderLogInit(void* moduleHandle);
 void ClassFinderLogShutdown();
