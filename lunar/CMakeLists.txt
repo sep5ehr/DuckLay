@@ -45,7 +45,7 @@ set(CURL_USE_LIBSSH2 OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(curl)
 
-add_library(DucklayLunar SHARED
+add_library(DucklayLunarCore SHARED
     src/dllmain.cpp
     src/utils.cpp
     src/jni_helpers.cpp
@@ -64,29 +64,31 @@ add_library(DucklayLunar SHARED
     src/lunar_runtime.cpp
 )
 
-target_compile_definitions(DucklayLunar PRIVATE CURL_STATICLIB DUCKLAY_LUNAR)
-target_link_libraries(DucklayLunar PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
-target_include_directories(DucklayLunar PRIVATE ${curl_SOURCE_DIR}/include)
+target_compile_definitions(DucklayLunarCore PRIVATE CURL_STATICLIB DUCKLAY_LUNAR)
+target_link_libraries(DucklayLunarCore PRIVATE ${JNI_LIBRARIES} CURL::libcurl opengl32)
+target_include_directories(DucklayLunarCore PRIVATE ${curl_SOURCE_DIR}/include)
 
-add_custom_command(TARGET DucklayLunar POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunar>/config"
+add_custom_command(TARGET DucklayLunarCore POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunarCore>/config"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/config/known-nicks.json"
-        "$<TARGET_FILE_DIR:DucklayLunar>/config/known-nicks.json"
+        "$<TARGET_FILE_DIR:DucklayLunarCore>/config/known-nicks.json"
     COMMENT "Copy Ducklay runtime assets beside DucklayLunar.dll"
 )
-add_custom_command(TARGET DucklayLunar POST_BUILD
+add_custom_command(TARGET DucklayLunarCore POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../whitelist_servers.txt"
-        "$<TARGET_FILE_DIR:DucklayLunar>/whitelist_servers.txt"
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunar>/assets"
+        "$<TARGET_FILE_DIR:DucklayLunarCore>/whitelist_servers.txt"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DucklayLunarCore>/assets"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../assets/ducklay_icon.png"
-        "$<TARGET_FILE_DIR:DucklayLunar>/assets/ducklay_icon.png"
+        "$<TARGET_FILE_DIR:DucklayLunarCore>/assets/ducklay_icon.png"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_LIST_DIR}/../assets/ducklay_icon.ico"
-        "$<TARGET_FILE_DIR:DucklayLunar>/assets/ducklay_icon.ico"
+        "$<TARGET_FILE_DIR:DucklayLunarCore>/assets/ducklay_icon.ico"
 )
 
-add_executable(DucklayLunar WIN32 src/injector.cpp ../assets/ducklay.rc)
-target_compile_definitions(InjectorLunar PRIVATE DUCKLAY_LUNAR_INJECTOR)
+add_executable(DucklayLunarLauncher WIN32 src/injector.cpp ../assets/ducklay.rc)
+target_compile_definitions(DucklayLunarLauncher PRIVATE DUCKLAY_LUNAR_INJECTOR)
+set_target_properties(DucklayLunarCore PROPERTIES OUTPUT_NAME "DucklayLunar")
+set_target_properties(DucklayLunarLauncher PROPERTIES OUTPUT_NAME "DucklayLunar")
