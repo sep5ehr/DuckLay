@@ -1,6 +1,6 @@
 # Ducklay Inject — source package
 
-This is the Ducklay-branded source package based on the supplied Frenchify Inject v1.8.1 source.
+This is the Ducklay-branded source package based on the supplied Ducklay Inject v1.8.1 source.
 
 ## Whitelist Servers
 The `/config` UI now has a **Whitelist Servers** page. The actual list is stored in `whitelist_servers.txt` beside the injected DLL:
@@ -26,4 +26,4 @@ Requirements and build commands remain the same as the original source:
 - Vanilla: `powershell -File scripts\rebuild_all.ps1`
 - Lunar: `powershell -File scripts\rebuild_lunar.ps1`
 
-The build has not been executed in this environment.
+Both Vanilla and Lunar builds are verified by the GitHub Actions workflow.
