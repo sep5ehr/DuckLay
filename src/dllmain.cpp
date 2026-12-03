@@ -602,7 +602,7 @@ static void ProcessPendingChatSubmit(JNIEnv* env, jobject mcObj, jclass mcClass)
     } else if (cmd == "/stats" || cmd.rfind("/stats ", 0) == 0) {
         if (!DucklayIsHypixelServerActive()) {
             PrintLocalChat(env, mcObj, mcClass,
-                "\xC2\xA7""7[\xC2\xA7""1Fre\xC2\xA7""fnch\xC2\xA7""cify\xC2\xA7""7] \xC2\xA7""cDucklay features are available only on whitelisted servers.");
+                "\xC2\xA7""7[\xC2\xA7""1Ducklay\xC2\xA7""7] \xC2\xA7""cDucklay features are available only on whitelisted servers.");
         } else {
             std::string player;
             std::string mode;
