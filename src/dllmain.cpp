@@ -6,14 +6,14 @@
 #include "tab_overlay.h"
 #include "player_api.h"
 #include "denick.h"
-#include "../java_src/FrenchifyTabOverlayNative.h"
-#include "../java_src/FrenchifyGuiNewChat.h"
+#include "../java_src/DucklayTabOverlayNative.h"
+#include "../java_src/DucklayGuiNewChat.h"
 #include "number_denicker.h"
 #include "session_stats.h"
 #include "party_queue_detector.h"
 #include "trade_indicator.h"
 #include "hud_edit.h"
-#ifdef FRENCHIFY_LUNAR
+#ifdef DUCKLAY_LUNAR
 #include "class_finder_log.h"
 #endif
 #include <cstdio>
@@ -94,7 +94,7 @@ static ULONGLONG scheduledWantToBetTime = 0;
 static ULONGLONG scheduledNickQolTime = 0;
 
 static jobject  g_lastWorldObjGlobal = nullptr;
-#ifndef FRENCHIFY_LUNAR
+#ifndef DUCKLAY_LUNAR
 static ULONGLONG scheduledLocrawTime = 0;
 #endif
 
@@ -203,7 +203,7 @@ static std::atomic<bool> g_injectReady{false};
 static std::atomic<bool> g_injectNotified{false};
 
 static void LogInitOnce(const char* line) {
-#ifdef FRENCHIFY_LUNAR
+#ifdef DUCKLAY_LUNAR
     static std::mutex s_mu;
     static std::unordered_set<std::string> s_seen;
     if (!line || !line[0]) return;
@@ -215,8 +215,8 @@ static void LogInitOnce(const char* line) {
 #endif
 }
 
-#ifdef FRENCHIFY_LUNAR
-void FrenchifyBootLog(const char* msg) {
+#ifdef DUCKLAY_LUNAR
+void DucklayBootLog(const char* msg) {
     if (msg) ClassFinderLogLine(msg);
 }
 #endif
@@ -229,13 +229,13 @@ static void BootLogInit(HMODULE mod) {
     if (pos != std::string::npos) g_dllDir = s.substr(0, pos);
 
     if (!g_dllDir.empty()) {
-        AppendFrenchifyNamedLog("frenchify_inject.log",
-            "=== Frenchify boot | log: " + g_dllDir + "\\frenchify_inject.log ===");
+        AppendDucklayNamedLog("ducklay_inject.log",
+            "=== Ducklay boot | log: " + g_dllDir + "\\ducklay_inject.log ===");
     }
-#if FRENCHIFY_DEBUG_LOG
+#if DUCKLAY_DEBUG_LOG
     if (!g_dllDir.empty()) {
-        std::string msg = "Frenchify loaded. Debug log: " + g_dllDir + "\\frenchify_debug.log";
-        FrenchifyFileLog("boot", msg.c_str());
+        std::string msg = "Ducklay loaded. Debug log: " + g_dllDir + "\\ducklay_debug.log";
+        DucklayFileLog("boot", msg.c_str());
     }
 #endif
 }
@@ -434,7 +434,7 @@ static void SendVanillaChatMessage(JNIEnv* env, jobject mcObj, jclass mcClass, c
     env->DeleteLocalRef(player);
 }
 
-static bool OpenFrenchifyConfigGui(JNIEnv* env, jobject mcObj, jclass mcClass, jclass guiClass) {
+static bool OpenDucklayConfigGui(JNIEnv* env, jobject mcObj, jclass mcClass, jclass guiClass) {
     if (!env || !mcObj || !mcClass) return false;
     jclass useGuiClass = guiClass ? guiClass : g_customGuiClassGlobal;
     if (!useGuiClass) {
@@ -525,7 +525,7 @@ static bool OpenFrenchifyConfigGui(JNIEnv* env, jobject mcObj, jclass mcClass, j
     return true;
 }
 
-static bool IsFrenchifyChatCommand(const std::string& rawCmd) {
+static bool IsDucklayChatCommand(const std::string& rawCmd) {
     const std::string cmd = NormalizeChatCommand(rawCmd);
     return cmd == "/config" || cmd == "/stats" || cmd.rfind("/stats ", 0) == 0;
 }
@@ -590,17 +590,17 @@ static void ProcessPendingChatSubmit(JNIEnv* env, jobject mcObj, jclass mcClass)
         std::lock_guard<std::mutex> lk(g_chatInputMutex);
         rawCmd = currentChatInput;
     }
-    if (!IsFrenchifyChatCommand(rawCmd)) return;
+    if (!IsDucklayChatCommand(rawCmd)) return;
 
     const std::string cmd = NormalizeChatCommand(rawCmd);
 
     if (cmd == "/config") {
-        if (OpenFrenchifyConfigGui(env, mcObj, mcClass, g_customGuiClassGlobal)) {
+        if (OpenDucklayConfigGui(env, mcObj, mcClass, g_customGuiClassGlobal)) {
             return;
         }
         shouldExecuteConfig = true;
     } else if (cmd == "/stats" || cmd.rfind("/stats ", 0) == 0) {
-        if (!FrenchifyIsHypixelServerActive()) {
+        if (!DucklayIsHypixelServerActive()) {
             PrintLocalChat(env, mcObj, mcClass,
                 "\xC2\xA7""7[\xC2\xA7""1Fre\xC2\xA7""fnch\xC2\xA7""cify\xC2\xA7""7] \xC2\xA7""cDucklay features are available only on whitelisted servers.");
         } else {
@@ -627,7 +627,7 @@ static void ProcessPendingChatSubmit(JNIEnv* env, jobject mcObj, jclass mcClass)
 }
 
 static void InjectDiagLog(const char* msg) {
-    AppendFrenchifyNamedLog("frenchify_inject.log", msg ? msg : "");
+    AppendDucklayNamedLog("ducklay_inject.log", msg ? msg : "");
 }
 
 static LONG WINAPI UnhandledCrashFilter(EXCEPTION_POINTERS* ep) {
@@ -640,10 +640,10 @@ static LONG WINAPI UnhandledCrashFilter(EXCEPTION_POINTERS* ep) {
 
     char line[320] = {};
     std::snprintf(line, sizeof(line),
-        "CRASH non gere | code=0x%08lX addr=%p | voir frenchify_inject.log a cote de la DLL",
+        "CRASH non gere | code=0x%08lX addr=%p | voir ducklay_inject.log a cote de la DLL",
         code, addr);
     InjectDiagLog(line);
-    MessageBoxA(nullptr, line, "Frenchify Inject - CRASH", MB_ICONERROR | MB_TOPMOST);
+    MessageBoxA(nullptr, line, "Ducklay Inject - CRASH", MB_ICONERROR | MB_TOPMOST);
 
     return EXCEPTION_EXECUTE_HANDLER;
 }
@@ -1179,13 +1179,13 @@ static void PollWorldJoinForLocraw(JNIEnv* env, jobject mcObj, jclass mcClass) {
         taboverlay::ResetOverlayOnWorldLoad();
         g_tabOverlay.resetOnWorldLoad();
         PartyQueueDetectorOnWorldLoad();
-#ifndef FRENCHIFY_LUNAR
+#ifndef DUCKLAY_LUNAR
         scheduledLocrawTime = GetTickCount64() + 500;
 #endif
     }
 }
 
-#ifndef FRENCHIFY_LUNAR
+#ifndef DUCKLAY_LUNAR
 static void ExecutePendingAutoLocraw(JNIEnv* env, jobject mcObj, jclass mcClass) {
     if (scheduledLocrawTime == 0 || GetTickCount64() < scheduledLocrawTime) return;
     scheduledLocrawTime = 0;
@@ -1319,9 +1319,9 @@ static void ApplyOverlayGamemodeFromWhoHeader(JNIEnv* env, jclass customGuiClass
     ApplyOverlayGamemodeIfChanged(env, customGuiClass, mode);
 }
 
-static bool IsFrenchifyOwnedChat(const std::string& rawMsg, const std::string& cleanMsg) {
-    if (cleanMsg.find("Frenchify") != std::string::npos) return true;
-    if (rawMsg.find("Frenchify") != std::string::npos) return true;
+static bool IsDucklayOwnedChat(const std::string& rawMsg, const std::string& cleanMsg) {
+    if (cleanMsg.find("Ducklay") != std::string::npos) return true;
+    if (rawMsg.find("Ducklay") != std::string::npos) return true;
     if (cleanMsg.find('[') != std::string::npos &&
         cleanMsg.find("Fre") != std::string::npos &&
         cleanMsg.find("nch") != std::string::npos &&
@@ -1383,7 +1383,7 @@ static void HandleIncomingChatFromHook(JNIEnv* env, jobject chatComponent) {
     if (jsonText.size() > rawMsg.size()) rawMsg = jsonText;
     else if (rawMsg.empty()) rawMsg = jsonText;
     const std::string cleanMsg = CleanMinecraftText(rawMsg);
-    if (cleanMsg.empty() || IsFrenchifyOwnedChat(rawMsg, cleanMsg)) {
+    if (cleanMsg.empty() || IsDucklayOwnedChat(rawMsg, cleanMsg)) {
         env->DeleteLocalRef(mcObj);
         if (mcClassLocal) env->DeleteLocalRef(mcClass);
         return;
@@ -1396,13 +1396,13 @@ static void HandleIncomingChatFromHook(JNIEnv* env, jobject chatComponent) {
     if (mcClassLocal) env->DeleteLocalRef(mcClass);
 }
 
-extern "C" JNIEXPORT void JNICALL Java_FrenchifyGuiNewChat_nativeOnIncomingChat(JNIEnv* env,
+extern "C" JNIEXPORT void JNICALL Java_DucklayGuiNewChat_nativeOnIncomingChat(JNIEnv* env,
                                                                                 jclass,
                                                                                 jobject chatComponent) {
     HandleIncomingChatFromHook(env, chatComponent);
 }
 
-extern "C" JNIEXPORT jboolean JNICALL Java_FrenchifyGuiNewChat_nativeShouldSuppressIncomingChat(
+extern "C" JNIEXPORT jboolean JNICALL Java_DucklayGuiNewChat_nativeShouldSuppressIncomingChat(
     JNIEnv* env, jclass, jobject chatComponent) {
     return ShouldSuppressIncomingChat(env, chatComponent) ? JNI_TRUE : JNI_FALSE;
 }
@@ -1415,7 +1415,7 @@ static void ProcessChatMessage(JNIEnv* env,
                                const std::string& rawMsg,
                                const std::string& msg) {
     if (msg.empty()) return;
-    if (IsFrenchifyOwnedChat(rawMsg, msg)) return;
+    if (IsDucklayOwnedChat(rawMsg, msg)) return;
 
     if (IsHypixelLocrawChatLine(msg)) {
         ApplyOverlayGamemodeFromLocraw(env, customGuiClass, msg);
@@ -1575,7 +1575,7 @@ static void ProcessChatMessage(JNIEnv* env,
             if (isWin) {
                 g_georgeWinCount++;
                 if (g_georgeWinCount % 2 == 0) {
-                    ShowFrenchifyToast("Time To Bet", "");
+                    ShowDucklayToast("Time To Bet", "");
                 }
             }
             if (lower.find("+200") != std::string::npos && lower.find("slumber tickets") != std::string::npos) {
@@ -2578,7 +2578,7 @@ static void LogSidebarScoreboard(JNIEnv* env, jobject mcObj, jclass mcClass) {
     env->DeleteLocalRef(thePlayer);
 }
 
-extern "C" JNIEXPORT void JNICALL Java_FrenchifyTabOverlayNative_nativeRenderCustomTab(JNIEnv* env, jclass) {
+extern "C" JNIEXPORT void JNICALL Java_DucklayTabOverlayNative_nativeRenderCustomTab(JNIEnv* env, jclass) {
     if (!env) return;
     static ULONGLONG s_lastNativeRenderLogAt = 0;
     static int s_nativeRenderCalls = 0;
@@ -2687,8 +2687,8 @@ static bool InstallNativeTabOverlay(JNIEnv* env, jobject classLoader) {
         return fail("GetObjectField(ingameGui)");
     }
 
-    jclass tabClass = env->DefineClass("FrenchifyTabOverlayNative", classLoader,
-        (const jbyte*)FrenchifyTabOverlayNative_class, FrenchifyTabOverlayNative_class_len);
+    jclass tabClass = env->DefineClass("DucklayTabOverlayNative", classLoader,
+        (const jbyte*)DucklayTabOverlayNative_class, DucklayTabOverlayNative_class_len);
     if (env->ExceptionCheck() || !tabClass) {
         if (env->ExceptionCheck()) {
             env->ExceptionDescribe();
@@ -2700,7 +2700,7 @@ static bool InstallNativeTabOverlay(JNIEnv* env, jobject classLoader) {
             if (loaderClass) {
                 jmethodID midLoadClass = env->GetMethodID(loaderClass, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
                 if (midLoadClass) {
-                    jstring className = env->NewStringUTF("FrenchifyTabOverlayNative");
+                    jstring className = env->NewStringUTF("DucklayTabOverlayNative");
                     tabClass = (jclass)env->CallObjectMethod(classLoader, midLoadClass, className);
                     if (env->ExceptionCheck()) {
                         env->ExceptionClear();
@@ -2717,11 +2717,11 @@ static bool InstallNativeTabOverlay(JNIEnv* env, jobject classLoader) {
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         env->DeleteLocalRef(mcClass);
-        return fail("DefineClass/LoadClass(FrenchifyTabOverlayNative)");
+        return fail("DefineClass/LoadClass(DucklayTabOverlayNative)");
     }
 
     JNINativeMethod methods[] = {
-        {(char*)"nativeRenderCustomTab", (char*)"()V", (void*)&Java_FrenchifyTabOverlayNative_nativeRenderCustomTab}
+        {(char*)"nativeRenderCustomTab", (char*)"()V", (void*)&Java_DucklayTabOverlayNative_nativeRenderCustomTab}
     };
     if (env->RegisterNatives(tabClass, methods, 1) != JNI_OK || env->ExceptionCheck()) {
         if (env->ExceptionCheck()) {
@@ -2750,7 +2750,7 @@ static bool InstallNativeTabOverlay(JNIEnv* env, jobject classLoader) {
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         env->DeleteLocalRef(mcClass);
-        return fail("NewObject(FrenchifyTabOverlayNative)");
+        return fail("NewObject(DucklayTabOverlayNative)");
     }
 
     jclass ingameGuiClass = env->GetObjectClass(ingameGui);
@@ -2910,8 +2910,8 @@ static bool InstallNativeChatHook(JNIEnv* env, jobject classLoader) {
         return fail("GetObjectField(ingameGui)");
     }
 
-    jclass chatHookClass = env->DefineClass("FrenchifyGuiNewChat", classLoader,
-        (const jbyte*)FrenchifyGuiNewChat_class, FrenchifyGuiNewChat_class_len);
+    jclass chatHookClass = env->DefineClass("DucklayGuiNewChat", classLoader,
+        (const jbyte*)DucklayGuiNewChat_class, DucklayGuiNewChat_class_len);
     if (env->ExceptionCheck() || !chatHookClass) {
         env->ExceptionClear();
         if (classLoader) {
@@ -2919,7 +2919,7 @@ static bool InstallNativeChatHook(JNIEnv* env, jobject classLoader) {
             if (loaderClass) {
                 jmethodID midLoadClass = env->GetMethodID(loaderClass, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
                 if (midLoadClass) {
-                    jstring className = env->NewStringUTF("FrenchifyGuiNewChat");
+                    jstring className = env->NewStringUTF("DucklayGuiNewChat");
                     chatHookClass = (jclass)env->CallObjectMethod(classLoader, midLoadClass, className);
                     if (env->ExceptionCheck()) {
                         env->ExceptionClear();
@@ -2936,21 +2936,21 @@ static bool InstallNativeChatHook(JNIEnv* env, jobject classLoader) {
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         if (mcClassLocal) env->DeleteLocalRef(mcClass);
-        return fail("DefineClass/LoadClass(FrenchifyGuiNewChat)");
+        return fail("DefineClass/LoadClass(DucklayGuiNewChat)");
     }
 
     JNINativeMethod chatMethods[] = {
         {(char*)"nativeOnIncomingChat", (char*)"(Ljava/lang/Object;)V",
-         (void*)&Java_FrenchifyGuiNewChat_nativeOnIncomingChat},
+         (void*)&Java_DucklayGuiNewChat_nativeOnIncomingChat},
         {(char*)"nativeShouldSuppressIncomingChat", (char*)"(Ljava/lang/Object;)Z",
-         (void*)&Java_FrenchifyGuiNewChat_nativeShouldSuppressIncomingChat}
+         (void*)&Java_DucklayGuiNewChat_nativeShouldSuppressIncomingChat}
     };
     if (env->RegisterNatives(chatHookClass, chatMethods, 2) != JNI_OK || env->ExceptionCheck()) {
         env->DeleteLocalRef(chatHookClass);
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         if (mcClassLocal) env->DeleteLocalRef(mcClass);
-        return fail("RegisterNatives(FrenchifyGuiNewChat)");
+        return fail("RegisterNatives(DucklayGuiNewChat)");
     }
 
     jclass ingameGuiClass = env->GetObjectClass(ingameGui);
@@ -2984,7 +2984,7 @@ static bool InstallNativeChatHook(JNIEnv* env, jobject classLoader) {
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         if (mcClassLocal) env->DeleteLocalRef(mcClass);
-        return fail("GetMethodID(FrenchifyGuiNewChat.<init>)");
+        return fail("GetMethodID(DucklayGuiNewChat.<init>)");
     }
 
     jobject chatHookObj = env->NewObject(chatHookClass, chatCtor, mcObj, originalChatGui);
@@ -2995,7 +2995,7 @@ static bool InstallNativeChatHook(JNIEnv* env, jobject classLoader) {
         env->DeleteLocalRef(ingameGui);
         env->DeleteLocalRef(mcObj);
         if (mcClassLocal) env->DeleteLocalRef(mcClass);
-        return fail("NewObject(FrenchifyGuiNewChat)");
+        return fail("NewObject(DucklayGuiNewChat)");
     }
 
     jfieldID fidChatGui = ResolveIngameChatGuiField(env, ingameGui, ingameGuiClass);
@@ -3281,7 +3281,7 @@ static void RemoveSwapBuffersHook() {
 
 static void TryRenderInjectToastOnPresent() {
     if (!g_injectReady.load(std::memory_order_relaxed)) return;
-    if (g_injectNotified.load(std::memory_order_relaxed) && !FrenchifyToastIsShowing()) return;
+    if (g_injectNotified.load(std::memory_order_relaxed) && !DucklayToastIsShowing()) return;
     if (!g_jvmGlobal) return;
     if (wglGetCurrentContext() == nullptr) return;
 
@@ -3342,7 +3342,7 @@ static void TryRenderSessionStatsOnPresent() {
     if (env->ExceptionCheck()) env->ExceptionClear();
     if (mcObj) {
         PumpMinecraftClientLogic(env, mcObj, mcClass);
-        if (FrenchifyIsHypixelServerActive()) {
+        if (DucklayIsHypixelServerActive()) {
             if (g_customGuiClassGlobal && !IsSessionHudHookInstalled()) {
                 SessionStatsTick(env, mcObj, mcClass, g_customGuiClassGlobal);
                 SessionStatsRender(env);
@@ -3506,13 +3506,13 @@ LRESULT CALLBACK hkWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
     if (uMsg == WM_KEYDOWN && wParam == VK_RETURN && g_chatInputLive)
     {
-        // Intercept only Frenchify commands; vanilla Enter keeps chat history (arrow keys).
+        // Intercept only Ducklay commands; vanilla Enter keeps chat history (arrow keys).
         std::string rawCmd;
         {
             std::lock_guard<std::mutex> lk(g_chatInputMutex);
             rawCmd = currentChatInput;
         }
-        if (IsFrenchifyChatCommand(rawCmd)) {
+        if (IsDucklayChatCommand(rawCmd)) {
             g_pendingChatSubmit.store(true);
             return 0;
         }
@@ -3550,7 +3550,7 @@ void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass) {
     if (!env || !mcObj || !mcClass) return;
 
     // Keep server whitelist fresh even when the rest of the pump is throttled.
-    FrenchifyUpdateHypixelServerWhitelist(env, mcObj, mcClass);
+    DucklayUpdateHypixelServerWhitelist(env, mcObj, mcClass);
 
     static ULONGLONG s_lastPumpAt = 0;
     const ULONGLONG nowPump = GetTickCount64();
@@ -3572,7 +3572,7 @@ void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass) {
     ProcessPendingChatSubmit(env, mcObj, mcClass);
 
     static bool s_wasOnHypixel = false;
-    if (!FrenchifyIsHypixelServerActive()) {
+    if (!DucklayIsHypixelServerActive()) {
         if (s_wasOnHypixel) {
             s_wasOnHypixel = false;
             g_tabOverlayStateAllowed = false;
@@ -3610,7 +3610,7 @@ void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass) {
     ExecutePendingAutoGL(env, mcObj, mcClass);
     ExecutePendingWantToBet(env, mcObj, mcClass);
     PollWorldJoinForLocraw(env, mcObj, mcClass);
-#ifndef FRENCHIFY_LUNAR
+#ifndef DUCKLAY_LUNAR
     ExecutePendingAutoLocraw(env, mcObj, mcClass);
 #endif
 
@@ -4017,12 +4017,12 @@ void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass) {
                 char buf[128];
                 std::snprintf(buf, sizeof(buf), "pump session ON hook=%d scheduled=%d",
                               IsSessionHudHookInstalled() ? 1 : 0, 1);
-                FrenchifyFileLog("session", buf);
+                DucklayFileLog("session", buf);
             }
             if (!IsSessionHudHookInstalled()
                 && nowPump - s_lastSessionHudHookTryAt >= 2000) {
                 s_lastSessionHudHookTryAt = nowPump;
-                FrenchifyFileLog("session", "pump: trying GuiIngame hook install");
+                DucklayFileLog("session", "pump: trying GuiIngame hook install");
                 TryInstallSessionHudHook(env, mcObj, g_injectClassLoaderGlobal);
             }
         }
@@ -4055,7 +4055,7 @@ void PumpMinecraftClientLogic(JNIEnv* env, jobject mcObj, jclass mcClass) {
         }
     }
     if (shouldExecuteConfig) {
-        if (OpenFrenchifyConfigGui(env, mcObj, mcClass, customGuiClass)) {
+        if (OpenDucklayConfigGui(env, mcObj, mcClass, customGuiClass)) {
             shouldExecuteConfig = false;
         }
     }
@@ -4399,24 +4399,24 @@ DWORD WINAPI MainThread(LPVOID lpReserved)
             }
         }
 
-        customGuiClass = env->DefineClass("FrenchifyGui4", loader, (const jbyte*)FrenchifyGui_class, FrenchifyGui_class_len);
+        customGuiClass = env->DefineClass("DucklayGui4", loader, (const jbyte*)DucklayGui_class, DucklayGui_class_len);
         if (env->ExceptionCheck()) {
             env->ExceptionClear();
             customGuiClass = nullptr;
-            InjectDiagLog("WARN: DefineClass(FrenchifyGui4) a echoue, tentative loadClass...");
+            InjectDiagLog("WARN: DefineClass(DucklayGui4) a echoue, tentative loadClass...");
 
             if (loader) {
                 jclass loaderClass = env->GetObjectClass(loader);
                 if (loaderClass) {
                     jmethodID midLoadClass = env->GetMethodID(loaderClass, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
                     if (midLoadClass) {
-                        jstring className = env->NewStringUTF("FrenchifyGui4");
+                        jstring className = env->NewStringUTF("DucklayGui4");
                         customGuiClass = (jclass)env->CallObjectMethod(loader, midLoadClass, className);
                         if (env->ExceptionCheck() || !customGuiClass) {
                             env->ExceptionDescribe();
                             env->ExceptionClear();
                             customGuiClass = nullptr;
-                            InjectDiagLog("ECHEC inject: loadClass(FrenchifyGui4) a echoue (GUI non chargee)");
+                            InjectDiagLog("ECHEC inject: loadClass(DucklayGui4) a echoue (GUI non chargee)");
                         }
                         env->DeleteLocalRef(className);
                     } else {
@@ -4426,7 +4426,7 @@ DWORD WINAPI MainThread(LPVOID lpReserved)
                     env->DeleteLocalRef(loaderClass);
                 }
             } else {
-                InjectDiagLog("ECHEC inject: pas de ClassLoader pour charger FrenchifyGui4");
+                InjectDiagLog("ECHEC inject: pas de ClassLoader pour charger DucklayGui4");
             }
         }
 
@@ -4435,9 +4435,9 @@ DWORD WINAPI MainThread(LPVOID lpReserved)
             env->DeleteLocalRef(customGuiClass);
             customGuiClass = globalClass;
             g_customGuiClassGlobal = customGuiClass;
-            InjectDiagLog("OK: FrenchifyGui4 chargee");
+            InjectDiagLog("OK: DucklayGui4 chargee");
         } else {
-            InjectDiagLog("ECHEC inject: FrenchifyGui4 absente — /config et toggles GUI indisponibles");
+            InjectDiagLog("ECHEC inject: DucklayGui4 absente — /config et toggles GUI indisponibles");
         }
 
         if (aveClass) env->DeleteLocalRef(aveClass);
