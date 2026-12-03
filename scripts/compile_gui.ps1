@@ -17,8 +17,12 @@ if (-not (Test-Path $MinecraftJar)) {
 
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $stubs = Join-Path $root "build\gui_stubs"
-$cp = $MinecraftJar
-if (Test-Path $stubs) { $cp = "$MinecraftJar;$stubs" }
+$lwjglJar = $env:LWJGL_JAR
+if ([string]::IsNullOrWhiteSpace($lwjglJar) -or -not (Test-Path $lwjglJar)) {
+    throw "LWJGL 2 JAR not found. Set LWJGL_JAR to the Minecraft 1.8.9 lwjgl-2.9.4-nightly-20150209.jar file."
+}
+$cp = "$MinecraftJar;$lwjglJar"
+if (Test-Path $stubs) { $cp = "$cp;$stubs" }
 javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $cp -d $out $src
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
