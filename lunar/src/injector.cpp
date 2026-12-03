@@ -91,7 +91,7 @@ static bool ModuleAlreadyLoaded(DWORD pid, const char* moduleName) {
 }
 
 static void ShowInjectorError(const char* message) {
-    MessageBoxA(nullptr, message, "Ducklay Inject", MB_ICONERROR | MB_TOPMOST);
+    MessageBoxA(nullptr, message, "Ducklay", MB_ICONERROR | MB_TOPMOST);
 }
 
 static void ShowInjectorInfo(const char* message) {
@@ -101,9 +101,9 @@ static void ShowInjectorInfo(const char* message) {
 int main()
 {
 #ifdef DUCKLAY_LUNAR_INJECTOR
-    const char* dllName = "ChatReaderLunar.dll";
+    const char* dllName = "DucklayLunar.dll";
 #else
-    const char* dllName = "ChatReader.dll";
+    const char* dllName = "Ducklay.dll";
 #endif
 
     HWND hwnd = FindGameWindow();
