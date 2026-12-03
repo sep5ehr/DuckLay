@@ -8,14 +8,14 @@ $releaseHeaders = Join-Path (Split-Path $PSScriptRoot -Parent) "java_src\lunar_h
 
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 
-$rgSrc = Join-Path $root "java_src\FrenchifyRenderGlobalLunar.java"
-$hiSrc = Join-Path $root "java_src\FrenchifyHitboxInstallerLunar.java"
-$pumpSrc = Join-Path $root "java_src\FrenchifyClientPumpLunar.java"
-Copy-Item $rgSrc (Join-Path $out "FrenchifyRenderGlobal.java") -Force
-Copy-Item $hiSrc (Join-Path $out "FrenchifyHitboxInstaller.java") -Force
-Copy-Item $pumpSrc (Join-Path $out "FrenchifyClientPump.java") -Force
+$rgSrc = Join-Path $root "java_src\DucklayRenderGlobalLunar.java"
+$hiSrc = Join-Path $root "java_src\DucklayHitboxInstallerLunar.java"
+$pumpSrc = Join-Path $root "java_src\DucklayClientPumpLunar.java"
+Copy-Item $rgSrc (Join-Path $out "DucklayRenderGlobal.java") -Force
+Copy-Item $hiSrc (Join-Path $out "DucklayHitboxInstaller.java") -Force
+Copy-Item $pumpSrc (Join-Path $out "DucklayClientPump.java") -Force
 
-javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $out (Join-Path $out "FrenchifyRenderGlobal.java") (Join-Path $out "FrenchifyHitboxInstaller.java") (Join-Path $out "FrenchifyClientPump.java")
+javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $out (Join-Path $out "DucklayRenderGlobal.java") (Join-Path $out "DucklayHitboxInstaller.java") (Join-Path $out "DucklayClientPump.java")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 function Write-ClassHeader($className, $headerPath, $arrayName, $title) {
@@ -38,9 +38,9 @@ function Write-ClassHeader($className, $headerPath, $arrayName, $title) {
     Write-Host "OK: $className -> $($bytes.Length) bytes -> $headerPath"
 }
 
-Write-ClassHeader "FrenchifyRenderGlobal" (Join-Path $lunarHeaders "FrenchifyRenderGlobalLunar.h") "FrenchifyRenderGlobalLunar_class" "Auto-generated Lunar bytecode for FrenchifyRenderGlobal"
-Write-ClassHeader "FrenchifyHitboxInstaller" (Join-Path $lunarHeaders "FrenchifyHitboxInstallerLunar.h") "FrenchifyHitboxInstallerLunar_class" "Auto-generated Lunar bytecode for FrenchifyHitboxInstaller"
-Write-ClassHeader "FrenchifyClientPump" (Join-Path $lunarHeaders "FrenchifyClientPumpLunar.h") "FrenchifyClientPumpLunar_class" "Auto-generated Lunar bytecode for FrenchifyClientPump"
-Copy-Item (Join-Path $lunarHeaders "FrenchifyRenderGlobalLunar.h") (Join-Path $releaseHeaders "FrenchifyRenderGlobalLunar.h") -Force
-Copy-Item (Join-Path $lunarHeaders "FrenchifyHitboxInstallerLunar.h") (Join-Path $releaseHeaders "FrenchifyHitboxInstallerLunar.h") -Force
-Copy-Item (Join-Path $lunarHeaders "FrenchifyClientPumpLunar.h") (Join-Path $releaseHeaders "FrenchifyClientPumpLunar.h") -Force
+Write-ClassHeader "DucklayRenderGlobal" (Join-Path $lunarHeaders "DucklayRenderGlobalLunar.h") "DucklayRenderGlobalLunar_class" "Auto-generated Lunar bytecode for DucklayRenderGlobal"
+Write-ClassHeader "DucklayHitboxInstaller" (Join-Path $lunarHeaders "DucklayHitboxInstallerLunar.h") "DucklayHitboxInstallerLunar_class" "Auto-generated Lunar bytecode for DucklayHitboxInstaller"
+Write-ClassHeader "DucklayClientPump" (Join-Path $lunarHeaders "DucklayClientPumpLunar.h") "DucklayClientPumpLunar_class" "Auto-generated Lunar bytecode for DucklayClientPump"
+Copy-Item (Join-Path $lunarHeaders "DucklayRenderGlobalLunar.h") (Join-Path $releaseHeaders "DucklayRenderGlobalLunar.h") -Force
+Copy-Item (Join-Path $lunarHeaders "DucklayHitboxInstallerLunar.h") (Join-Path $releaseHeaders "DucklayHitboxInstallerLunar.h") -Force
+Copy-Item (Join-Path $lunarHeaders "DucklayClientPumpLunar.h") (Join-Path $releaseHeaders "DucklayClientPumpLunar.h") -Force
