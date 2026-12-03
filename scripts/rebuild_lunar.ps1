@@ -1,4 +1,4 @@
-# Regenerate lunar/ from src/ vanilla + ClassFinder, then build ChatReaderLunar.dll
+# Generate Ducklay Lunar bytecode headers and build the Lunar targets
 param(
     [switch]$SkipBootstrap,
     [string]$JavaHome = $env:JAVA_HOME
@@ -39,4 +39,4 @@ Write-Host "== cmake build Release =="
 cmake --build (Join-Path $lunar "build") --config Release
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "OK: lunar\build\Release\ChatReaderLunar.dll + InjectorLunar.exe"
+Write-Host "OK: lunar\build\Release\DucklayLunar.dll + DucklayLunar.exe"
