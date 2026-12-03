@@ -73,6 +73,16 @@ jobs:
           cmake --build lunar/build --config Release
           if ($LASTEXITCODE -ne 0) { throw "Lunar build failed" }
 
+      - name: Verify Ducklay branding
+        shell: pwsh
+        run: |
+          python scripts/verify_ducklay_branding.py `
+            build/Release/Ducklay.exe `
+            build/Release/Ducklay.dll `
+            lunar/build/Release/DucklayLunar.exe `
+            lunar/build/Release/DucklayLunar.dll
+          if ($LASTEXITCODE -ne 0) { throw "Ducklay branding verification failed" }
+
       - name: Package
         shell: pwsh
         run: |

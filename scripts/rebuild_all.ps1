@@ -15,6 +15,10 @@ Write-Host "== compile_hitbox.ps1 =="
 & (Join-Path $PSScriptRoot "compile_hitbox.ps1")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+Write-Host "== compile_packet_log.ps1 =="
+& (Join-Path $PSScriptRoot "compile_packet_log.ps1")
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host "== compile_chat_hook.ps1 =="
 & (Join-Path $PSScriptRoot "compile_chat_hook.ps1")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

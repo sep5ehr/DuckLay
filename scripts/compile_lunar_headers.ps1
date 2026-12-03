@@ -80,4 +80,13 @@ Write-ClassHeader (Join-Path $sessionOut "DucklayIngameGui.class") (Join-Path $h
 Write-ClassHeader (Join-Path $sessionOut "DucklaySessionHud.class") (Join-Path $headers "DucklaySessionHudLunar.h") "DucklaySessionHudLunar_class" "DucklaySessionHud MCP"
 Write-ClassHeader (Join-Path $sessionOut "DucklaySessionHudInstaller.class") (Join-Path $headers "DucklaySessionHudInstallerLunar.h") "DucklaySessionHudInstallerLunar_class" "DucklaySessionHudInstaller MCP"
 
-Write-Host "All lunar headers regenerated in $headers"
+$mirrorRoot = Join-Path $root "lunar\java_src"
+$mirrorHeaders = Join-Path $mirrorRoot "lunar_headers"
+New-Item -ItemType Directory -Force -Path $mirrorHeaders | Out-Null
+Copy-Item (Join-Path $headers "*") $mirrorHeaders -Recurse -Force
+foreach ($name in @("DucklayGuiNewChat.h", "DucklayPacketLog.h")) {
+    $source = Join-Path $root "java_src\$name"
+    if (-not (Test-Path $source)) { throw "Missing generated mirror source: $source" }
+    Copy-Item $source (Join-Path $mirrorRoot $name) -Force
+}
+Write-Host "All lunar headers regenerated and mirrored in $mirrorHeaders"
