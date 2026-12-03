@@ -126,6 +126,12 @@ def write_session_hud() -> None:
             break
     text = header + "\n".join(lines[body_start:]) + "\n"
     text = text.replace("public static void draw(ave mc)", "public static void draw(Minecraft mc)")
+    text = text.replace("avn fr = getFontRenderer(mc);", "FontRenderer fr = mc.fontRendererObj;")
+    helper_start = text.find("    /**\\n     * Finds the FontRenderer")
+    if helper_start != -1:
+        helper_end = text.find("    private static native void nativePrepareDraw();", helper_start)
+        if helper_end != -1:
+            text = text[:helper_start] + text[helper_end:]
     text = text.replace("avn fr = mc.k", "FontRenderer fr = mc.fontRendererObj")
     text = text.replace("int w = fr.a(row)", "int w = fr.getStringWidth(row)")
     text = text.replace("bfl.E()", "GlStateManager.pushMatrix()")
