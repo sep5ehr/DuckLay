@@ -32,52 +32,52 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 # GUI
 $guiOut = Join-Path $root "build\gui_lunar_compile"
 New-Item -ItemType Directory -Force -Path $guiOut | Out-Null
-Copy-Item (Join-Path $root "java_src\FrenchifyGui4Lunar.java") (Join-Path $guiOut "FrenchifyGui4.java") -Force
-javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $guiOut (Join-Path $guiOut "FrenchifyGui4.java")
+Copy-Item (Join-Path $root "java_src\DucklayGui4Lunar.java") (Join-Path $guiOut "DucklayGui4.java") -Force
+javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $guiOut (Join-Path $guiOut "DucklayGui4.java")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-ClassHeader (Join-Path $guiOut "FrenchifyGui4.class") (Join-Path $headers "FrenchifyGuiLunar.h") "FrenchifyGuiLunar_class" "FrenchifyGui4 MCP"
+Write-ClassHeader (Join-Path $guiOut "DucklayGui4.class") (Join-Path $headers "DucklayGuiLunar.h") "DucklayGuiLunar_class" "DucklayGui4 MCP"
 
 # Tab overlay
 $tabOut = Join-Path $root "build\tab_overlay_lunar_compile"
 New-Item -ItemType Directory -Force -Path $tabOut | Out-Null
-Copy-Item (Join-Path $root "java_src\FrenchifyTabOverlayNativeLunar.java") (Join-Path $tabOut "FrenchifyTabOverlayNative.java") -Force
-javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $tabOut (Join-Path $tabOut "FrenchifyTabOverlayNative.java")
+Copy-Item (Join-Path $root "java_src\DucklayTabOverlayNativeLunar.java") (Join-Path $tabOut "DucklayTabOverlayNative.java") -Force
+javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $tabOut (Join-Path $tabOut "DucklayTabOverlayNative.java")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-ClassHeader (Join-Path $tabOut "FrenchifyTabOverlayNative.class") (Join-Path $headers "FrenchifyTabOverlayNativeLunar.h") "FrenchifyTabOverlayNativeLunar_class" "FrenchifyTabOverlayNative MCP"
+Write-ClassHeader (Join-Path $tabOut "DucklayTabOverlayNative.class") (Join-Path $headers "DucklayTabOverlayNativeLunar.h") "DucklayTabOverlayNativeLunar_class" "DucklayTabOverlayNative MCP"
 
 # Hitboxes
 $hbOut = Join-Path $root "build\hitbox_lunar_compile"
 New-Item -ItemType Directory -Force -Path $hbOut | Out-Null
-foreach ($name in @("FrenchifyRenderGlobalLunar.java", "FrenchifyHitboxInstallerLunar.java")) {
+foreach ($name in @("DucklayRenderGlobalLunar.java", "DucklayHitboxInstallerLunar.java")) {
     $base = [System.IO.Path]::GetFileNameWithoutExtension($name) -replace "Lunar$", ""
     Copy-Item (Join-Path $root "java_src\$name") (Join-Path $hbOut "$base.java") -Force
     javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $hbOut (Join-Path $hbOut "$base.java")
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-Write-ClassHeader (Join-Path $hbOut "FrenchifyRenderGlobal.class") (Join-Path $headers "FrenchifyRenderGlobalLunar.h") "FrenchifyRenderGlobalLunar_class" "FrenchifyRenderGlobal MCP"
-Write-ClassHeader (Join-Path $hbOut "FrenchifyHitboxInstaller.class") (Join-Path $headers "FrenchifyHitboxInstallerLunar.h") "FrenchifyHitboxInstallerLunar_class" "FrenchifyHitboxInstaller MCP"
+Write-ClassHeader (Join-Path $hbOut "DucklayRenderGlobal.class") (Join-Path $headers "DucklayRenderGlobalLunar.h") "DucklayRenderGlobalLunar_class" "DucklayRenderGlobal MCP"
+Write-ClassHeader (Join-Path $hbOut "DucklayHitboxInstaller.class") (Join-Path $headers "DucklayHitboxInstallerLunar.h") "DucklayHitboxInstallerLunar_class" "DucklayHitboxInstaller MCP"
 
 # Client pump
 $pumpOut = Join-Path $root "build\client_pump_lunar_compile"
 New-Item -ItemType Directory -Force -Path $pumpOut | Out-Null
-Copy-Item (Join-Path $root "java_src\FrenchifyClientPumpLunar.java") (Join-Path $pumpOut "FrenchifyClientPump.java") -Force
-javac -source 1.8 -target 1.8 -encoding UTF-8 -d $pumpOut (Join-Path $pumpOut "FrenchifyClientPump.java")
+Copy-Item (Join-Path $root "java_src\DucklayClientPumpLunar.java") (Join-Path $pumpOut "DucklayClientPump.java") -Force
+javac -source 1.8 -target 1.8 -encoding UTF-8 -d $pumpOut (Join-Path $pumpOut "DucklayClientPump.java")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-ClassHeader (Join-Path $pumpOut "FrenchifyClientPump.class") (Join-Path $headers "FrenchifyClientPumpLunar.h") "FrenchifyClientPumpLunar_class" "FrenchifyClientPump MCP"
+Write-ClassHeader (Join-Path $pumpOut "DucklayClientPump.class") (Join-Path $headers "DucklayClientPumpLunar.h") "DucklayClientPumpLunar_class" "DucklayClientPump MCP"
 
 # Session HUD
 $sessionOut = Join-Path $root "build\session_lunar_compile"
 New-Item -ItemType Directory -Force -Path $sessionOut | Out-Null
-Copy-Item (Join-Path $root "java_src\FrenchifyIngameGuiLunar.java") (Join-Path $sessionOut "FrenchifyIngameGui.java") -Force
-Copy-Item (Join-Path $root "java_src\FrenchifySessionHudLunar.java") (Join-Path $sessionOut "FrenchifySessionHud.java") -Force
-Copy-Item (Join-Path $root "java_src\FrenchifySessionHudInstallerLunar.java") (Join-Path $sessionOut "FrenchifySessionHudInstaller.java") -Force
+Copy-Item (Join-Path $root "java_src\DucklayIngameGuiLunar.java") (Join-Path $sessionOut "DucklayIngameGui.java") -Force
+Copy-Item (Join-Path $root "java_src\DucklaySessionHudLunar.java") (Join-Path $sessionOut "DucklaySessionHud.java") -Force
+Copy-Item (Join-Path $root "java_src\DucklaySessionHudInstallerLunar.java") (Join-Path $sessionOut "DucklaySessionHudInstaller.java") -Force
 javac -source 1.8 -target 1.8 -encoding UTF-8 -cp $stubs -d $sessionOut `
-    (Join-Path $sessionOut "FrenchifySessionHud.java") `
-    (Join-Path $sessionOut "FrenchifyIngameGui.java") `
-    (Join-Path $sessionOut "FrenchifySessionHudInstaller.java")
+    (Join-Path $sessionOut "DucklaySessionHud.java") `
+    (Join-Path $sessionOut "DucklayIngameGui.java") `
+    (Join-Path $sessionOut "DucklaySessionHudInstaller.java")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-ClassHeader (Join-Path $sessionOut "FrenchifyIngameGui.class") (Join-Path $headers "FrenchifyIngameGuiLunar.h") "FrenchifyIngameGuiLunar_class" "FrenchifyIngameGui MCP"
-Write-ClassHeader (Join-Path $sessionOut "FrenchifySessionHud.class") (Join-Path $headers "FrenchifySessionHudLunar.h") "FrenchifySessionHudLunar_class" "FrenchifySessionHud MCP"
-Write-ClassHeader (Join-Path $sessionOut "FrenchifySessionHudInstaller.class") (Join-Path $headers "FrenchifySessionHudInstallerLunar.h") "FrenchifySessionHudInstallerLunar_class" "FrenchifySessionHudInstaller MCP"
+Write-ClassHeader (Join-Path $sessionOut "DucklayIngameGui.class") (Join-Path $headers "DucklayIngameGuiLunar.h") "DucklayIngameGuiLunar_class" "DucklayIngameGui MCP"
+Write-ClassHeader (Join-Path $sessionOut "DucklaySessionHud.class") (Join-Path $headers "DucklaySessionHudLunar.h") "DucklaySessionHudLunar_class" "DucklaySessionHud MCP"
+Write-ClassHeader (Join-Path $sessionOut "DucklaySessionHudInstaller.class") (Join-Path $headers "DucklaySessionHudInstallerLunar.h") "DucklaySessionHudInstallerLunar_class" "DucklaySessionHudInstaller MCP"
 
 Write-Host "All lunar headers regenerated in $headers"
