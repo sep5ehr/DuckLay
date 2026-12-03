@@ -17,8 +17,8 @@ SRG = ROOT / "mcp" / "joined.srg"
 TINY_DEFAULT = ROOT / "config" / "lunar_mappings_cache" / "mappings_1.8.9_a397868.tiny"
 OUT = ROOT / "config" / "LUNAR_CLIENT_OBF.md"
 
-# Classes referenced by Frenchify src/ (MCP paths)
-FRENCHIFY_MCP_CLASSES = [
+# Classes referenced by Ducklay src/ (MCP paths)
+DUCKLAY_MCP_CLASSES = [
     "net/minecraft/client/Minecraft",
     "net/minecraft/client/gui/GuiScreen",
     "net/minecraft/client/gui/GuiChat",
@@ -136,7 +136,7 @@ def generate(tiny_path: Path) -> str:
     lines: list[str] = []
     lines.append("# Lunar Client — noms obfusqués (référence inject)")
     lines.append("")
-    lines.append("Document **indépendant** de `LUNAR_MAPPINGS.md` (workflow Frenchify).")
+    lines.append("Document **indépendant** de `LUNAR_MAPPINGS.md` (workflow Ducklay).")
     lines.append("Objectif : savoir quels noms utiliser dans le JNI quand la cible est **Lunar Client 1.8.9**.")
     lines.append("")
     lines.append("## Source des données")
@@ -166,13 +166,13 @@ def generate(tiny_path: Path) -> str:
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append("## Classes Minecraft utilisées par Frenchify")
+    lines.append("## Classes Minecraft utilisées par Ducklay")
     lines.append("")
     lines.append("| MCP (Lunar JNI) | Obf vanilla | Obf Lunar LMP | `FindClass` Lunar |")
     lines.append("|-----------------|-------------|---------------|-------------------|")
 
     mc_in_lmp = 0
-    for mcp in FRENCHIFY_MCP_CLASSES:
+    for mcp in DUCKLAY_MCP_CLASSES:
         v_obf = vanilla.get(mcp, "—")
         l_obf = lunar_named_to_obf.get(mcp, "—")
         if l_obf != "—":
@@ -181,7 +181,7 @@ def generate(tiny_path: Path) -> str:
         lines.append(f"| `{mcp}` | `{v_obf}` | `{l_obf}` | {jni} |")
 
     lines.append("")
-    lines.append(f"*Classes `net/minecraft` présentes dans le Tiny LMP : **{mc_in_lmp}** / {len(FRENCHIFY_MCP_CLASSES)}*")
+    lines.append(f"*Classes `net/minecraft` présentes dans le Tiny LMP : **{mc_in_lmp}** / {len(DUCKLAY_MCP_CLASSES)}*")
     lines.append("")
     lines.append("---")
     lines.append("")
