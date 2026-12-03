@@ -46,6 +46,7 @@ set(CURL_USE_LIBSSH2 OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(curl)
 
 add_library(DucklayLunarCore SHARED
+    ../assets/ducklay_lunar.rc
     src/dllmain.cpp
     src/utils.cpp
     src/jni_helpers.cpp
@@ -88,7 +89,7 @@ add_custom_command(TARGET DucklayLunarCore POST_BUILD
         "$<TARGET_FILE_DIR:DucklayLunarCore>/assets/ducklay_icon.ico"
 )
 
-add_executable(DucklayLunarLauncher WIN32 src/injector.cpp ../assets/ducklay.rc)
+add_executable(DucklayLunarLauncher WIN32 src/injector.cpp ../assets/ducklay_lunar.rc)
 target_compile_definitions(DucklayLunarLauncher PRIVATE DUCKLAY_LUNAR_INJECTOR)
 set_target_properties(DucklayLunarCore PROPERTIES OUTPUT_NAME "DucklayLunar")
 set_target_properties(DucklayLunarLauncher PROPERTIES OUTPUT_NAME "DucklayLunar" LINK_FLAGS "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
