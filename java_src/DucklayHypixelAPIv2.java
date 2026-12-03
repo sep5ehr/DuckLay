@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets;
  *   im.b  = data (PacketBuffer)
  *   em    = PacketBuffer
  */
-public class FrenchifyHypixelAPIv2 {
+public class DucklayHypixelAPIv2 {
 
     // Static fields read by C++ via JNI (volatile for cross-thread visibility)
     public static volatile String  serverName  = "";
@@ -35,7 +35,7 @@ public class FrenchifyHypixelAPIv2 {
     public static volatile String  lastMsgClassSeen = "";
     public static volatile String  installState = "idle";
 
-    private static final String HANDLER_KEY = "frenchify_hypixel";
+    private static final String HANDLER_KEY = "ducklay_hypixel";
     private static final String CL_S3F = "gg";
     private static final String CL_C17 = "im";
     private static final String CL_EM  = "em";
@@ -228,7 +228,7 @@ public class FrenchifyHypixelAPIv2 {
                         case "hashCode":
                             return System.identityHashCode(proxy);
                         case "toString":
-                            return "FrenchifyHypixelAPI$Handler";
+                            return "DucklayHypixelAPI$Handler";
                         default:
                             // isSharable and anything unknown: safe default
                             if (method.getReturnType() == boolean.class) return false;

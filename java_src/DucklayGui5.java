@@ -6,8 +6,8 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 /**
- * FrenchifyGui5 — modern minimal config UI (securing.guide inspired).
- * FrenchifyGui4 remains the production GUI until this is wired via DefineClass.
+ * DucklayGui5 — modern minimal config UI (securing.guide inspired).
+ * DucklayGui4 remains the production GUI until this is wired via DefineClass.
  *
  * Layout:
  *  [ Header: brand + version | horizontal tabs | search ]
@@ -17,7 +17,7 @@ import java.lang.reflect.Method;
  * State: same public static fields as Gui4 (JNI-compatible). Fields below
  * are the ones needed for a first visual/test pass; full parity is next.
  */
-public class FrenchifyGui5 extends axu {
+public class DucklayGui5 extends axu {
 
     // ---- JNI / feature state (subset for V2 shell; expand to full Gui4 parity) ----
     public static boolean autoWho = false;
@@ -180,13 +180,13 @@ public class FrenchifyGui5 extends axu {
     // ---- State helpers (reflection for toggles) ----
     private static boolean getBool(String field) {
         try {
-            Field f = FrenchifyGui5.class.getField(field);
+            Field f = DucklayGui5.class.getField(field);
             return f.getBoolean(null);
         } catch (Throwable t) { return false; }
     }
     private static void setBool(String field, boolean v) {
         try {
-            Field f = FrenchifyGui5.class.getField(field);
+            Field f = DucklayGui5.class.getField(field);
             f.setBoolean(null, v);
         } catch (Throwable t) {}
     }
@@ -331,7 +331,7 @@ public class FrenchifyGui5 extends axu {
         fill(winX, winY + headerH, winX + winW, winY + headerH + 1, COL_BORDER);
 
         // Brand
-        drawText("Frenchify", winX + 10, winY + 10, COL_TEXT);
+        drawText("Ducklay", winX + 10, winY + 10, COL_TEXT);
         drawText(VERSION, winX + 72, winY + 10, COL_MUTED);
 
         // Tabs (center-left)

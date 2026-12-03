@@ -5,13 +5,13 @@ import java.util.UUID;
  * Logs inbound S0CPacketSpawnPlayer (play clientbound 0x0C / class fp) via JNI.
  * Installs a Netty ChannelInboundHandler on the Minecraft pipeline (reflection only).
  */
-public class FrenchifyPacketLog {
+public class DucklayPacketLog {
 
     public static volatile int seenSpawnPlayerCount = 0;
     public static volatile String installState = "idle";
     public static volatile String lastSpawnLine = "";
 
-    private static final String HANDLER_KEY = "frenchify_packet_log";
+    private static final String HANDLER_KEY = "ducklay_packet_log";
     private static final String CL_SPAWN_OBF = "fp";
     private static final String CL_SPAWN_MCP =
         "net.minecraft.network.play.server.S0CPacketSpawnPlayer";
@@ -261,7 +261,7 @@ public class FrenchifyPacketLog {
                         case "hashCode":
                             return System.identityHashCode(proxy);
                         case "toString":
-                            return "FrenchifyPacketLog$Handler";
+                            return "DucklayPacketLog$Handler";
                         default:
                             if (method.getReturnType() == boolean.class) return false;
                             if (method.getReturnType() == int.class) return 0;
