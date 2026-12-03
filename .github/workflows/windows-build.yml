@@ -1,0 +1,78 @@
+
+name: Ducklay Windows Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          architecture: x64
+
+      - name: Download Minecraft 1.8.9
+        shell: pwsh
+        run: |
+          $manifest = Invoke-RestMethod 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
+          $version = $manifest.versions | Where-Object { $_.id -eq '1.8.9' } | Select-Object -First 1
+          $metadata = Invoke-RestMethod $version.url
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\minecraft" | Out-Null
+          $jar = "$env:RUNNER_TEMP\minecraft\1.8.9.jar"
+          Invoke-WebRequest $metadata.downloads.client.url -OutFile $jar
+          "MINECRAFT_JAR=$jar" | Out-File $env:GITHUB_ENV -Append
+
+      - name: Build Vanilla
+        shell: pwsh
+        run: |
+          cmake -S . -B build -A x64
+          if ($LASTEXITCODE -ne 0) { throw "CMake Vanilla failed" }
+          ./scripts/rebuild_all.ps1 -MinecraftJar "$env:MINECRAFT_JAR"
+          if ($LASTEXITCODE -ne 0) { throw "Vanilla build failed" }
+
+      - name: Build Lunar
+        shell: pwsh
+        run: |
+          cmake -S lunar -B lunar/build -A x64
+          if ($LASTEXITCODE -ne 0) { throw "CMake Lunar failed" }
+          cmake --build lunar/build --config Release
+          if ($LASTEXITCODE -ne 0) { throw "Lunar build failed" }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/Vanilla, dist/Lunar | Out-Null
+
+          Copy-Item build/Release/ChatReader.dll, build/Release/Injector.exe, build/Release/whitelist_servers.txt -Destination dist/Vanilla
+          Copy-Item build/Release/assets -Destination dist/Vanilla -Recurse -ErrorAction SilentlyContinue
+          Copy-Item build/Release/config -Destination dist/Vanilla -Recurse -ErrorAction SilentlyContinue
+
+          Copy-Item lunar/build/Release/ChatReaderLunar.dll, lunar/build/Release/InjectorLunar.exe, lunar/build/Release/whitelist_servers.txt -Destination dist/Lunar
+          Copy-Item lunar/build/Release/assets -Destination dist/Lunar -Recurse -ErrorAction SilentlyContinue
+          Copy-Item lunar/build/Release/config -Destination dist/Lunar -Recurse -ErrorAction SilentlyContinue
+
+          Compress-Archive dist/Vanilla/* Ducklay-Vanilla.zip -Force
+          Compress-Archive dist/Lunar/* Ducklay-Lunar.zip -Force
+
+      - name: Upload Vanilla
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ducklay-Vanilla
+          path: Ducklay-Vanilla.zip
+
+      - name: Upload Lunar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ducklay-Lunar
+          path: Ducklay-Lunar.zip
