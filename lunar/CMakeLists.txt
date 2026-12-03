@@ -91,4 +91,4 @@ add_custom_command(TARGET DucklayLunarCore POST_BUILD
 add_executable(DucklayLunarLauncher WIN32 src/injector.cpp ../assets/ducklay.rc)
 target_compile_definitions(DucklayLunarLauncher PRIVATE DUCKLAY_LUNAR_INJECTOR)
 set_target_properties(DucklayLunarCore PROPERTIES OUTPUT_NAME "DucklayLunar")
-set_target_properties(DucklayLunarLauncher PROPERTIES OUTPUT_NAME "DucklayLunar")
+set_target_properties(DucklayLunarLauncher PROPERTIES OUTPUT_NAME "DucklayLunar" LINK_FLAGS "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
