@@ -1,0 +1,2 @@
+# Ducklay Whitelist Servers - one hostname per line
+hypixel.net
